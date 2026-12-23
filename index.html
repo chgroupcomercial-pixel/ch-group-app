@@ -25,7 +25,7 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 .crear{background:transparent;color:#fff;border:1px solid #ef4444}
 .aprende{margin:26px 0;padding:16px;border:1px solid #334155;border-radius:14px;background:rgba(15,23,42,.75)}
 .pie{color:#cbd5e1;font-size:13px}
-#registro,#app{display:none}
+#registro,#app,#curso{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;text-align:left}
 .top img{width:64px;height:64px;border-radius:14px}
 .buscador{margin:18px 0}
@@ -34,10 +34,16 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 .tarjeta h1{margin:10px 0 2px;font-size:42px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
 .tema{background:#1e293b;border-radius:14px;padding:16px 6px;font-size:13px;font-weight:bold;min-height:104px}
-.tema.activo{border:2px solid #dc2626;background:#111827}
+.tema.activo{border:2px solid #dc2626;background:#111827;cursor:pointer}
 .tema small{display:block;color:#94a3b8;margin-top:7px}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#020617;border-top:1px solid #334155;display:flex;justify-content:space-around;padding:11px 0;font-size:12px}
 .nav b{color:#ef4444}
+.volver{text-align:left;color:#ef4444;font-weight:bold;cursor:pointer}
+.modulo{display:flex;gap:14px;align-items:center;text-align:left;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:16px;margin:11px 0;cursor:pointer}
+.numero{background:#dc2626;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
+.modulo small{color:#94a3b8}
+.barra{height:12px;background:#1e293b;border-radius:99px;overflow:hidden;margin:10px 0}
+.barra div{height:100%;width:0;background:#dc2626}
 </style>
 </head>
 <body>
@@ -48,10 +54,7 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <h1>Bienvenido</h1>
 <p class="sub">Inicia sesión para continuar con tu capacitación</p>
 <input id="loginCorreo" type="email" placeholder="👤  Usuario / correo">
-<div class="clave">
-<input id="loginClave" type="password" placeholder="🔒  Contraseña">
-<span onclick="verClave('loginClave',this)">👁️</span>
-</div>
+<div class="clave"><input id="loginClave" type="password" placeholder="🔒  Contraseña"><span onclick="verClave('loginClave',this)">👁️</span></div>
 <div class="olvide">¿Olvidaste tu contraseña?</div>
 <button class="ingresar" onclick="ingresar()">Ingresar &nbsp;›</button>
 <p>¿No tienes una cuenta?</p>
@@ -67,10 +70,7 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <p class="sub">Regístrate gratis para comenzar</p>
 <input id="regNombre" type="text" placeholder="👤  Nombre completo">
 <input id="regCorreo" type="email" placeholder="✉️  Correo electrónico">
-<div class="clave">
-<input id="regClave" type="password" placeholder="🔒  Crear contraseña">
-<span onclick="verClave('regClave',this)">👁️</span>
-</div>
+<div class="clave"><input id="regClave" type="password" placeholder="🔒  Crear contraseña"><span onclick="verClave('regClave',this)">👁️</span></div>
 <button class="ingresar" onclick="registrar()">Crear mi cuenta &nbsp;›</button>
 <p>¿Ya tienes cuenta?</p>
 <button class="crear" onclick="mostrar('login')">Ingresar</button>
@@ -87,11 +87,11 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <span class="etiqueta">DISPONIBLE AHORA</span>
 <h1>RCP</h1>
 <p>Reanimación Cardiopulmonar</p>
-<button class="ingresar">Comenzar capacitación &nbsp;›</button>
+<button class="ingresar" onclick="mostrar('curso')">Comenzar capacitación &nbsp;›</button>
 </div>
 <h3 style="text-align:left">TEMAS DE CAPACITACIÓN</h3>
 <div class="grid">
-<div class="tema activo">❤️<br>RCP<small>Disponible<br><span class="rojoTxt">Ingresar ›</span></small></div>
+<div class="tema activo" onclick="mostrar('curso')">❤️<br>RCP<small>Disponible<br><span class="rojoTxt">Ingresar ›</span></small></div>
 <div class="tema">🔒<br>PRIMEROS AUXILIOS<small>PRÓXIMAMENTE</small></div>
 <div class="tema">🔒<br>HEMORRAGIAS<small>PRÓXIMAMENTE</small></div>
 <div class="tema">🔒<br>VÍA AÉREA<small>PRÓXIMAMENTE</small></div>
@@ -102,11 +102,35 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <div class="nav"><b>⌂<br>Inicio</b><span>📖<br>Cursos</span><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
 </div>
 
+<div id="curso" class="pantalla">
+<div class="volver" onclick="mostrar('app')">‹ Volver</div>
+<div class="tarjeta" style="margin-top:16px">
+<span class="etiqueta">GRATIS · 40 HORAS · AHA 2025</span>
+<h1>RCP</h1>
+<p>Reanimación Cardiopulmonar</p>
+<p>Contenido actualizado según las guías AHA 2025 de RCP y atención cardiovascular de emergencia.</p>
+</div>
+<h3 style="text-align:left">TU PROGRESO · 0%</h3>
+<div class="barra"><div></div></div>
+<h3 style="text-align:left">CONTENIDO DEL CURSO</h3>
+<div class="modulo"><div class="numero">1</div><div><b>Fundamentos y seguridad</b><br><small>Reconocer el paro: no responde y no respira normal o solo jadea</small></div></div>
+<div class="modulo"><div class="numero">2</div><div><b>Cadena de supervivencia única</b><br><small>Una sola cadena para adultos, niños, dentro y fuera del hospital · AHA 2025</small></div></div>
+<div class="modulo"><div class="numero">3</div><div><b>RCP de alta calidad en adultos</b><br><small>100 a 120 por minuto · 5 a 6 cm · expansión completa · pausas menores de 10 segundos · 30:2</small></div></div>
+<div class="modulo"><div class="numero">4</div><div><b>Uso del DEA</b><br><small>Encender, parches sobre piel, nadie toca en análisis y descarga, reanudar RCP de inmediato</small></div></div>
+<div class="modulo"><div class="numero">5</div><div><b>RCP en niños y lactantes</b><br><small>Lactante: talón de una mano o dos pulgares rodeando el tórax. Ya no dos dedos · AHA 2025</small></div></div>
+<div class="modulo"><div class="numero">6</div><div><b>Atragantamiento</b><br><small>Adulto y niño: 5 golpes en espalda + 5 compresiones abdominales. Lactante: 5 + 5 torácicas · AHA 2025</small></div></div>
+<div class="modulo"><div class="numero">7</div><div><b>Emergencia por opioides</b><br><small>Reconocimiento, RCP y naloxona sin retrasar las compresiones · AHA 2025</small></div></div>
+<button class="crear" disabled>🔒 Evaluación final · 20 preguntas</button>
+<p class="pie">Completa los módulos para desbloquear la evaluación.<br>Apruebas con 16 de 20.</p>
+<div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 function mostrar(id){
-  login.style.display='none'; registro.style.display='none'; app.style.display='none';
+  ['login','registro','app','curso'].forEach(x=>document.getElementById(x).style.display='none');
   document.getElementById(id).style.display='block';
+  window.scrollTo(0,0);
 }
 function verClave(id,ojo){
   const c=document.getElementById(id);
