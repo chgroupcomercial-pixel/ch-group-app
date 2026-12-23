@@ -1,2 +1,45 @@
-
-[STRIPPED 2605 bytes]
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CH GROUP Academia Digital</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon-192.png.png">
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#000;color:#fff;text-align:center}
+header{padding:28px 16px 10px}
+header img{width:180px;height:180px;border-radius:28px}
+h1{margin:14px 0 4px;font-size:28px;letter-spacing:1px}
+p{color:#c0c0c0;margin:0 16px 22px}
+button{display:block;width:88%;max-width:420px;margin:12px auto;padding:16px;border:0;border-radius:14px;font-size:17px;font-weight:bold;background:#e5e5e5;color:#000}
+button.rojo{background:#d90429;color:#fff}
+button:disabled{opacity:.45}
+#instalar{display:none;background:#fff}
+</style>
+</head>
+<body>
+<header>
+<img src="icon-512.png.png" alt="CH GROUP">
+<h1>CH GROUP</h1>
+<p>Academia Digital · Formación en emergencias</p>
+</header>
+<button id="instalar">📲 Instalar aplicación</button>
+<button class="rojo">❤️ RCP · 40 horas</button>
+<button disabled>🩸 Control de hemorragias · Próximamente</button>
+<button disabled>🚑 Primeros auxilios · Próximamente</button>
+<button disabled>🔥 Brigadas de emergencia · Próximamente</button>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+let promptInstalar;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); promptInstalar=e;
+  document.getElementById('instalar').style.display='block';
+});
+document.getElementById('instalar').onclick=async()=>{
+  if(promptInstalar){promptInstalar.prompt();}
+};
+</script>
+</body>
+</html>
