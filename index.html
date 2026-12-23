@@ -25,7 +25,7 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 .crear{background:transparent;color:#fff;border:1px solid #ef4444}
 .aprende{margin:26px 0;padding:16px;border:1px solid #334155;border-radius:14px;background:rgba(15,23,42,.75)}
 .pie{color:#cbd5e1;font-size:13px}
-#registro,#app,#curso{display:none}
+#registro,#app,#curso,#leccion{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;text-align:left}
 .top img{width:64px;height:64px;border-radius:14px}
 .buscador{margin:18px 0}
@@ -44,6 +44,9 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 .modulo small{color:#94a3b8}
 .barra{height:12px;background:#1e293b;border-radius:99px;overflow:hidden;margin:10px 0}
 .barra div{height:100%;width:0;background:#dc2626}
+.paso{text-align:left;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:16px;margin:11px 0;line-height:1.45}
+.paso b{color:#fca5a5}
+.nota{text-align:left;background:#450a0a;border:1px solid #ef4444;border-radius:15px;padding:16px;margin:16px 0;line-height:1.45}
 </style>
 </head>
 <body>
@@ -110,10 +113,10 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <p>Reanimación Cardiopulmonar</p>
 <p>Contenido actualizado según las guías AHA 2025 de RCP y atención cardiovascular de emergencia.</p>
 </div>
-<h3 style="text-align:left">TU PROGRESO · 0%</h3>
-<div class="barra"><div></div></div>
+<h3 id="textoProgreso" style="text-align:left">TU PROGRESO · 0%</h3>
+<div class="barra"><div id="barraProgreso"></div></div>
 <h3 style="text-align:left">CONTENIDO DEL CURSO</h3>
-<div class="modulo"><div class="numero">1</div><div><b>Fundamentos y seguridad</b><br><small>Reconocer el paro: no responde y no respira normal o solo jadea</small></div></div>
+<div class="modulo" onclick="mostrar('leccion')"><div class="numero" id="num1">1</div><div><b>Fundamentos y seguridad</b><br><small>Reconocer el paro: no responde, no respira normal y sin pulso</small></div></div>
 <div class="modulo"><div class="numero">2</div><div><b>Cadena de supervivencia única</b><br><small>Una sola cadena para adultos, niños, dentro y fuera del hospital · AHA 2025</small></div></div>
 <div class="modulo"><div class="numero">3</div><div><b>RCP de alta calidad en adultos</b><br><small>100 a 120 por minuto · 5 a 6 cm · expansión completa · pausas menores de 10 segundos · 30:2</small></div></div>
 <div class="modulo"><div class="numero">4</div><div><b>Uso del DEA</b><br><small>Encender, parches sobre piel, nadie toca en análisis y descarga, reanudar RCP de inmediato</small></div></div>
@@ -125,10 +128,25 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
 </div>
 
+<div id="leccion" class="pantalla">
+<div class="volver" onclick="mostrar('curso')">‹ Volver al curso</div>
+<span class="etiqueta" style="margin-top:16px">MÓDULO 1 · AHA 2025</span>
+<h1 style="font-size:30px">Fundamentos y seguridad</h1>
+<p class="sub">Reconocimiento del paro cardíaco en personal entrenado</p>
+<div class="paso"><b>1. Seguridad de la escena</b><br>No te conviertas en otra víctima. Revisa riesgos antes de acercarte.</div>
+<div class="paso"><b>2. Comprueba respuesta</b><br>Toca los hombros y grita: “¿Está bien?”</div>
+<div class="paso"><b>3. Activa ayuda</b><br>Si no responde, pide ayuda, activa emergencias en altavoz y solicita un DEA.</div>
+<div class="paso"><b>4. Verifica respiración y pulso al mismo tiempo</b><br>Máximo 10 segundos.<br>• Adulto y niño: pulso carotídeo<br>• Lactante: pulso braquial<br>• Observa si el pecho se eleva y respira normal, no solo jadeos.</div>
+<div class="paso"><b>5. Inicia RCP de inmediato</b><br>Si no respira normal, no tiene pulso o tienes duda, comienza las compresiones.</div>
+<div class="nota">⚠️ <b>Nota del instructor</b><br>El jadeo agónico NO es respiración normal. No te demores más de 10 segundos buscando el pulso. Si dudas, comprime.</div>
+<button class="ingresar" onclick="completar1()">✓ Marcar lección completada</button>
+<div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 function mostrar(id){
-  ['login','registro','app','curso'].forEach(x=>document.getElementById(x).style.display='none');
+  ['login','registro','app','curso','leccion'].forEach(x=>document.getElementById(x).style.display='none');
   document.getElementById(id).style.display='block';
   window.scrollTo(0,0);
 }
@@ -157,6 +175,20 @@ function entrar(nombre){
   mostrar('app');
 }
 function salir(){localStorage.removeItem('sesion');mostrar('login');}
+function actualizarProgreso(){
+  const hecho=localStorage.getItem('modulo1')==='ok';
+  const pct=hecho?14:0;
+  textoProgreso.textContent='TU PROGRESO · '+pct+'%';
+  barraProgreso.style.width=pct+'%';
+  num1.textContent=hecho?'✓':'1';
+}
+function completar1(){
+  localStorage.setItem('modulo1','ok');
+  actualizarProgreso();
+  alert('¡Módulo 1 completado!');
+  mostrar('curso');
+}
+actualizarProgreso();
 const sesion=localStorage.getItem('sesion');
 if(sesion) entrar(sesion);
 </script>
