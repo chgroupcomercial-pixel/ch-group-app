@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="90" fill="#071a3a"/>
+  <rect y="380" width="512" height="132" fill="#d90429"/>
+  <text x="256" y="255" font-family="Arial" font-size="150" font-weight="bold" fill="white" text-anchor="middle">CH</text>
+  <text x="256" y="345" font-family="Arial" font-size="72" font-weight="bold" fill="#ff2e4d" text-anchor="middle">GROUP</text>
+</svg>
