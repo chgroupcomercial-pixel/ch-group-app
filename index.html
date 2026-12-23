@@ -5,41 +5,136 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CH GROUP Academia Digital</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#020617">
 <link rel="icon" href="icon-192.png.png">
 <style>
-body{margin:0;font-family:Arial,sans-serif;background:#000;color:#fff;text-align:center}
-header{padding:28px 16px 10px}
-header img{width:180px;height:180px;border-radius:28px}
-h1{margin:14px 0 4px;font-size:28px;letter-spacing:1px}
-p{color:#c0c0c0;margin:0 16px 22px}
-button{display:block;width:88%;max-width:420px;margin:12px auto;padding:16px;border:0;border-radius:14px;font-size:17px;font-weight:bold;background:#e5e5e5;color:#000}
-button.rojo{background:#d90429;color:#fff}
-button:disabled{opacity:.45}
-#instalar{display:none;background:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:radial-gradient(circle at bottom,#450a0a,#020617 55%);color:#fff;min-height:100vh}
+.pantalla{max-width:460px;margin:auto;padding:28px 22px 90px;text-align:center}
+.logo{width:118px;height:118px;border-radius:22px}
+h2{margin:8px 0 0;letter-spacing:2px}
+h2 span,.rojoTxt{color:#ef4444}
+h1{font-size:36px;margin:28px 0 6px}
+.sub{color:#cbd5e1;margin:0 20px 24px}
+input{width:100%;padding:16px;margin:7px 0;border:0;border-radius:10px;font-size:16px;color:#111;background:#fff}
+.clave{position:relative}
+.clave span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:21px;cursor:pointer;color:#111}
+.olvide{text-align:right;color:#ef4444;font-size:13px;margin:2px 2px 14px;cursor:pointer}
+button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-size:17px;font-weight:bold;cursor:pointer}
+.ingresar{background:linear-gradient(90deg,#dc2626,#ef4444);color:#fff}
+.crear{background:transparent;color:#fff;border:1px solid #ef4444}
+.aprende{margin:26px 0;padding:16px;border:1px solid #334155;border-radius:14px;background:rgba(15,23,42,.75)}
+.pie{color:#cbd5e1;font-size:13px}
+#registro,#app{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;text-align:left}
+.top img{width:64px;height:64px;border-radius:14px}
+.buscador{margin:18px 0}
+.tarjeta{text-align:left;background:linear-gradient(135deg,#111827,#7f1d1d);border:1px solid #ef4444;border-radius:18px;padding:20px}
+.etiqueta{display:inline-block;background:#dc2626;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:bold}
+.tarjeta h1{margin:10px 0 2px;font-size:42px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
+.tema{background:#1e293b;border-radius:14px;padding:16px 6px;font-size:13px;font-weight:bold;min-height:104px}
+.tema.activo{border:2px solid #dc2626;background:#111827}
+.tema small{display:block;color:#94a3b8;margin-top:7px}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#020617;border-top:1px solid #334155;display:flex;justify-content:space-around;padding:11px 0;font-size:12px}
+.nav b{color:#ef4444}
 </style>
 </head>
 <body>
-<header>
-<img src="icon-512.png.png" alt="CH GROUP">
-<h1>CH GROUP</h1>
-<p>Academia Digital · Formación en emergencias</p>
-</header>
-<button id="instalar">📲 Instalar aplicación</button>
-<button class="rojo">❤️ RCP · 40 horas</button>
-<button disabled>🩸 Control de hemorragias · Próximamente</button>
-<button disabled>🚑 Primeros auxilios · Próximamente</button>
-<button disabled>🔥 Brigadas de emergencia · Próximamente</button>
+
+<div id="login" class="pantalla">
+<img class="logo" src="icon-512.png.png">
+<h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
+<h1>Bienvenido</h1>
+<p class="sub">Inicia sesión para continuar con tu capacitación</p>
+<input id="loginCorreo" type="email" placeholder="👤  Usuario / correo">
+<div class="clave">
+<input id="loginClave" type="password" placeholder="🔒  Contraseña">
+<span onclick="verClave('loginClave',this)">👁️</span>
+</div>
+<div class="olvide">¿Olvidaste tu contraseña?</div>
+<button class="ingresar" onclick="ingresar()">Ingresar &nbsp;›</button>
+<p>¿No tienes una cuenta?</p>
+<button class="crear" onclick="mostrar('registro')">👤+ Crear cuenta gratis</button>
+<div class="aprende">🎓 <b>Aprende gratis,</b><br><span class="rojoTxt">certifícate</span> cuando tú quieras.</div>
+<p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
+</div>
+
+<div id="registro" class="pantalla">
+<img class="logo" src="icon-512.png.png">
+<h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
+<h1>Crear cuenta</h1>
+<p class="sub">Regístrate gratis para comenzar</p>
+<input id="regNombre" type="text" placeholder="👤  Nombre completo">
+<input id="regCorreo" type="email" placeholder="✉️  Correo electrónico">
+<div class="clave">
+<input id="regClave" type="password" placeholder="🔒  Crear contraseña">
+<span onclick="verClave('regClave',this)">👁️</span>
+</div>
+<button class="ingresar" onclick="registrar()">Crear mi cuenta &nbsp;›</button>
+<p>¿Ya tienes cuenta?</p>
+<button class="crear" onclick="mostrar('login')">Ingresar</button>
+<p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
+</div>
+
+<div id="app" class="pantalla">
+<div class="top">
+<div><img src="icon-512.png.png"><div><b>CH GROUP</b><br><span class="rojoTxt">ACADEMIA DIGITAL</span></div></div>
+<div style="text-align:right">🔔 &nbsp; ⭕<br><b id="saludo">Hola, Usuario</b><br><small>¿Qué quieres aprender hoy?</small></div>
+</div>
+<input class="buscador" placeholder="🔍 Buscar temas...">
+<div class="tarjeta">
+<span class="etiqueta">DISPONIBLE AHORA</span>
+<h1>RCP</h1>
+<p>Reanimación Cardiopulmonar</p>
+<button class="ingresar">Comenzar capacitación &nbsp;›</button>
+</div>
+<h3 style="text-align:left">TEMAS DE CAPACITACIÓN</h3>
+<div class="grid">
+<div class="tema activo">❤️<br>RCP<small>Disponible<br><span class="rojoTxt">Ingresar ›</span></small></div>
+<div class="tema">🔒<br>PRIMEROS AUXILIOS<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>HEMORRAGIAS<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>VÍA AÉREA<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>RESCATE VEHICULAR<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>MATERIALES PELIGROSOS<small>PRÓXIMAMENTE</small></div>
+</div>
+<button class="crear" onclick="salir()">Cerrar sesión</button>
+<div class="nav"><b>⌂<br>Inicio</b><span>📖<br>Cursos</span><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
-let promptInstalar;
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault(); promptInstalar=e;
-  document.getElementById('instalar').style.display='block';
-});
-document.getElementById('instalar').onclick=async()=>{
-  if(promptInstalar){promptInstalar.prompt();}
-};
+function mostrar(id){
+  login.style.display='none'; registro.style.display='none'; app.style.display='none';
+  document.getElementById(id).style.display='block';
+}
+function verClave(id,ojo){
+  const c=document.getElementById(id);
+  c.type=c.type==='password'?'text':'password';
+  ojo.textContent=c.type==='password'?'👁️':'🙈';
+}
+function registrar(){
+  const nombre=regNombre.value.trim(),correo=regCorreo.value.trim().toLowerCase(),clave=regClave.value;
+  if(!nombre||!correo||!clave){alert('Completa las 3 casillas');return;}
+  localStorage.setItem('usuario_'+correo,JSON.stringify({nombre,correo,clave}));
+  entrar(nombre);
+}
+function ingresar(){
+  const correo=loginCorreo.value.trim().toLowerCase(),clave=loginClave.value;
+  const datos=localStorage.getItem('usuario_'+correo);
+  if(!datos){alert('Ese correo no está registrado. Crea tu cuenta gratis.');return;}
+  const u=JSON.parse(datos);
+  if(u.clave!==clave){alert('Contraseña incorrecta');return;}
+  entrar(u.nombre);
+}
+function entrar(nombre){
+  localStorage.setItem('sesion',nombre);
+  saludo.textContent='Hola, '+nombre;
+  mostrar('app');
+}
+function salir(){localStorage.removeItem('sesion');mostrar('login');}
+const sesion=localStorage.getItem('sesion');
+if(sesion) entrar(sesion);
 </script>
 </body>
 </html>
