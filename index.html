@@ -25,7 +25,7 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 .crear{background:transparent;color:#fff;border:1px solid #ef4444}
 .aprende{margin:26px 0;padding:16px;border:1px solid #334155;border-radius:14px;background:rgba(15,23,42,.75)}
 .pie{color:#cbd5e1;font-size:13px}
-#registro,#app,#curso,#leccion{display:none}
+#registro,#app,#curso,#leccion,#olvido{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;text-align:left}
 .top img{width:64px;height:64px;border-radius:14px}
 .buscador{margin:18px 0}
@@ -38,15 +38,23 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 .tema small{display:block;color:#94a3b8;margin-top:7px}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#020617;border-top:1px solid #334155;display:flex;justify-content:space-around;padding:11px 0;font-size:12px}
 .nav b{color:#ef4444}
-.volver{text-align:left;color:#ef4444;font-weight:bold;cursor:pointer}
+.volver{text-align:left;color:#ef4444;font-weight:bold;cursor:pointer;font-size:17px}
 .modulo{display:flex;gap:14px;align-items:center;text-align:left;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:16px;margin:11px 0;cursor:pointer}
 .numero{background:#dc2626;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
 .modulo small{color:#94a3b8}
 .barra{height:12px;background:#1e293b;border-radius:99px;overflow:hidden;margin:10px 0}
 .barra div{height:100%;width:0;background:#dc2626}
-.paso{text-align:left;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:16px;margin:11px 0;line-height:1.45}
+.paso{text-align:left;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:16px;margin:11px 0;line-height:1.5}
 .paso b{color:#fca5a5}
-.nota{text-align:left;background:#450a0a;border:1px solid #ef4444;border-radius:15px;padding:16px;margin:16px 0;line-height:1.45}
+.nota{text-align:left;background:#450a0a;border:1px solid #ef4444;border-radius:15px;padding:16px;margin:16px 0;line-height:1.6}
+.video{background:#000;border:2px dashed #ef4444;border-radius:16px;padding:42px 16px;margin:14px 0;color:#cbd5e1}
+.video .play{font-size:54px;color:#ef4444}
+.mapa{background:#0f172a;border:1px solid #ef4444;border-radius:16px;padding:18px;margin:14px 0;line-height:1.5}
+.caja{background:#7f1d1d;border:1px solid #ef4444;border-radius:12px;padding:11px;font-weight:bold}
+.flecha{color:#ef4444;font-size:22px;font-weight:bold}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:#1e293b;border-radius:12px;padding:12px;font-size:14px}
+.tituloSeccion{text-align:left;margin:26px 0 6px}
 </style>
 </head>
 <body>
@@ -58,7 +66,7 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <p class="sub">Inicia sesión para continuar con tu capacitación</p>
 <input id="loginCorreo" type="email" placeholder="👤  Usuario / correo">
 <div class="clave"><input id="loginClave" type="password" placeholder="🔒  Contraseña"><span onclick="verClave('loginClave',this)">👁️</span></div>
-<div class="olvide">¿Olvidaste tu contraseña?</div>
+<div class="olvide" onclick="mostrar('olvido')">¿Olvidaste tu contraseña?</div>
 <button class="ingresar" onclick="ingresar()">Ingresar &nbsp;›</button>
 <p>¿No tienes una cuenta?</p>
 <button class="crear" onclick="mostrar('registro')">👤+ Crear cuenta gratis</button>
@@ -66,8 +74,20 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
 </div>
 
+<div id="olvido" class="pantalla">
+<div class="volver" onclick="mostrar('login')">‹ Atrás</div>
+<img class="logo" src="icon-512.png.png" style="margin-top:18px">
+<h1 style="font-size:30px">Recuperar contraseña</h1>
+<p class="sub">Escribe el correo con el que te registraste en este equipo y crea una clave nueva.</p>
+<input id="olvCorreo" type="email" placeholder="✉️  Correo registrado">
+<div class="clave"><input id="olvClave" type="password" placeholder="🔒  Nueva contraseña"><span onclick="verClave('olvClave',this)">👁️</span></div>
+<button class="ingresar" onclick="recuperar()">Guardar nueva contraseña</button>
+<button class="crear" onclick="mostrar('login')">‹ Volver a ingresar</button>
+</div>
+
 <div id="registro" class="pantalla">
-<img class="logo" src="icon-512.png.png">
+<div class="volver" onclick="mostrar('login')">‹ Atrás</div>
+<img class="logo" src="icon-512.png.png" style="margin-top:18px">
 <h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
 <h1>Crear cuenta</h1>
 <p class="sub">Regístrate gratis para comenzar</p>
@@ -106,7 +126,7 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 </div>
 
 <div id="curso" class="pantalla">
-<div class="volver" onclick="mostrar('app')">‹ Volver</div>
+<div class="volver" onclick="mostrar('app')">‹ Atrás</div>
 <div class="tarjeta" style="margin-top:16px">
 <span class="etiqueta">GRATIS · 40 HORAS · AHA 2025</span>
 <h1>RCP</h1>
@@ -116,7 +136,7 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <h3 id="textoProgreso" style="text-align:left">TU PROGRESO · 0%</h3>
 <div class="barra"><div id="barraProgreso"></div></div>
 <h3 style="text-align:left">CONTENIDO DEL CURSO</h3>
-<div class="modulo" onclick="mostrar('leccion')"><div class="numero" id="num1">1</div><div><b>Fundamentos y seguridad</b><br><small>Reconocer el paro: no responde, no respira normal y sin pulso</small></div></div>
+<div class="modulo" onclick="mostrar('leccion')"><div class="numero" id="num1">1</div><div><b>Fundamentos y seguridad</b><br><small>Escena 360°, respuesta, respiración y pulso</small></div></div>
 <div class="modulo"><div class="numero">2</div><div><b>Cadena de supervivencia única</b><br><small>Una sola cadena para adultos, niños, dentro y fuera del hospital · AHA 2025</small></div></div>
 <div class="modulo"><div class="numero">3</div><div><b>RCP de alta calidad en adultos</b><br><small>100 a 120 por minuto · 5 a 6 cm · expansión completa · pausas menores de 10 segundos · 30:2</small></div></div>
 <div class="modulo"><div class="numero">4</div><div><b>Uso del DEA</b><br><small>Encender, parches sobre piel, nadie toca en análisis y descarga, reanudar RCP de inmediato</small></div></div>
@@ -129,24 +149,60 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 </div>
 
 <div id="leccion" class="pantalla">
-<div class="volver" onclick="mostrar('curso')">‹ Volver al curso</div>
+<div class="volver" onclick="mostrar('curso')">‹ Atrás</div>
 <span class="etiqueta" style="margin-top:16px">MÓDULO 1 · AHA 2025</span>
 <h1 style="font-size:30px">Fundamentos y seguridad</h1>
-<p class="sub">Reconocimiento del paro cardíaco en personal entrenado</p>
-<div class="paso"><b>1. Seguridad de la escena</b><br>No te conviertas en otra víctima. Revisa riesgos antes de acercarte.</div>
-<div class="paso"><b>2. Comprueba respuesta</b><br>Toca los hombros y grita: “¿Está bien?”</div>
-<div class="paso"><b>3. Activa ayuda</b><br>Si no responde, pide ayuda, activa emergencias en altavoz y solicita un DEA.</div>
-<div class="paso"><b>4. Verifica respiración y pulso al mismo tiempo</b><br>Máximo 10 segundos.<br>• Adulto y niño: pulso carotídeo<br>• Lactante: pulso braquial<br>• Observa si el pecho se eleva y respira normal, no solo jadeos.</div>
-<div class="paso"><b>5. Inicia RCP de inmediato</b><br>Si no respira normal, no tiene pulso o tienes duda, comienza las compresiones.</div>
-<div class="nota">⚠️ <b>Nota del instructor</b><br>El jadeo agónico NO es respiración normal. No te demores más de 10 segundos buscando el pulso. Si dudas, comprime.</div>
+<p class="sub">Antes de comprimir, hay que reconocer bien el paro y no convertirse en otra víctima.</p>
+
+<div class="paso"><b>1. Seguridad de la escena · revisión 360°</b><br><br>
+👆 <b>Arriba:</b> cables, objetos que puedan caer, estructuras inestables.<br>
+👇 <b>Abajo:</b> líquidos, sangre, vidrios, piso resbaloso, cables en el suelo.<br>
+👈👉 <b>A los lados:</b> tránsito, fuego, humo, animales, personas agresivas.<br>
+🔄 <b>Detrás de ti:</b> tu ruta de salida y por dónde llegará la ayuda.<br><br>
+Si la escena no es segura, no entres. Pide ayuda especializada y espera.</div>
+
+<div class="paso"><b>2. Comprueba si responde</b><br>Toca firmemente los hombros y grita cerca del oído: <b>“¿Está bien? ¿Me escucha?”</b><br>Si responde, déjalo en la posición en que lo encontraste si no hay peligro, vigílalo y pide ayuda.</div>
+
+<div class="paso"><b>3. Activa ayuda de inmediato</b><br>Si no responde, grita pidiendo ayuda. Señala a una persona concreta: <b>“Usted, llame a emergencias y traiga un DEA”</b>.<br>Si estás solo, llama en altavoz sin alejarte de la víctima.</div>
+
+<div class="paso"><b>4. Verifica respiración Y pulso al mismo tiempo</b><br>Máximo <b>10 segundos</b>, las dos cosas a la vez:<br><br>
+👀 <b>Respiración:</b> mira si el pecho se eleva de forma normal y regular.<br>
+✋ <b>Pulso adulto y niño:</b> carotídeo, al lado de la tráquea.<br>
+👶 <b>Pulso lactante:</b> braquial, en la cara interna del brazo.</div>
+
+<div class="paso"><b>5. Decide sin demorarte</b><br>
+✅ Respira normal y tiene pulso: vigila y espera ayuda.<br>
+❌ No respira normal, no tiene pulso o tienes duda: <b>inicia RCP de inmediato</b> y usa el DEA en cuanto llegue.</div>
+
+<h3 class="tituloSeccion">🎥 VIDEO · CÓMO SE HACE</h3>
+<div class="video"><div class="play">▶</div><b>Video de práctica del Módulo 1</b><br>Revisión 360°, respuesta, respiración y pulso<br><small>Próximamente</small></div>
+
+<h3 class="tituloSeccion">🗺️ MAPA CONCEPTUAL</h3>
+<div class="mapa">
+<div class="caja">¿ESCENA SEGURA? · 360°</div><div class="flecha">↓</div>
+<div class="caja">¿RESPONDE?</div><div class="flecha">↓ No</div>
+<div class="caja">PIDE AYUDA + DEA</div><div class="flecha">↓</div>
+<div class="dos"><div class="mini">👀<br><b>Respiración</b><br>¿Normal?</div><div class="mini">✋<br><b>Pulso</b><br>¿Presente?</div></div>
+<div class="flecha">↓ Máximo 10 segundos</div>
+<div class="caja">SI FALTA ALGO O DUDAS → RCP YA</div>
+</div>
+
+<div class="nota">⚠️ <b>Para tener en cuenta</b><br>
+• El jadeo o boqueo agónico NO es respiración normal.<br>
+• No busques el pulso más de 10 segundos.<br>
+• Si tienes duda del pulso, comprime.<br>
+• Señala a una persona concreta para llamar y traer el DEA, no grites al aire.<br>
+• Tu seguridad va primero: un rescatador lesionado son dos víctimas.</div>
+
 <button class="ingresar" onclick="completar1()">✓ Marcar lección completada</button>
+<button class="crear" onclick="mostrar('curso')">‹ Volver al curso</button>
 <div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
 </div>
 
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 function mostrar(id){
-  ['login','registro','app','curso','leccion'].forEach(x=>document.getElementById(x).style.display='none');
+  ['login','registro','app','curso','leccion','olvido'].forEach(x=>document.getElementById(x).style.display='none');
   document.getElementById(id).style.display='block';
   window.scrollTo(0,0);
 }
@@ -168,6 +224,16 @@ function ingresar(){
   const u=JSON.parse(datos);
   if(u.clave!==clave){alert('Contraseña incorrecta');return;}
   entrar(u.nombre);
+}
+function recuperar(){
+  const correo=olvCorreo.value.trim().toLowerCase(),clave=olvClave.value;
+  const datos=localStorage.getItem('usuario_'+correo);
+  if(!datos){alert('Ese correo no está registrado en este equipo.');return;}
+  if(!clave){alert('Escribe la nueva contraseña');return;}
+  const u=JSON.parse(datos);u.clave=clave;
+  localStorage.setItem('usuario_'+correo,JSON.stringify(u));
+  alert('Contraseña actualizada. Ya puedes ingresar.');
+  mostrar('login');
 }
 function entrar(nombre){
   localStorage.setItem('sesion',nombre);
