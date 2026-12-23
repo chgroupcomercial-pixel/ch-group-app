@@ -1,0 +1,17 @@
+{
+  "name": "CH GROUP Academia Digital",
+  "short_name": "CH GROUP",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071a3a",
+  "theme_color": "#071a3a",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
