@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a3a">
+<title>CH GROUP</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#071a3a;color:#fff;min-height:100vh}
+.top{background:#d90429;padding:14px;text-align:center;font-weight:bold;letter-spacing:2px}
+.wrap{max-width:480px;margin:auto;padding:28px 20px}
+.logo{text-align:center;margin:25px 0}
+.logo h1{font-size:44px;margin:0}
+.logo span{color:#ff2e4d}
+.logo p{color:#c7d2e8}
+.card{background:#fff;color:#14213d;border-radius:22px;padding:24px}
+label{font-size:14px;font-weight:bold}
+input{width:100%;padding:14px;margin:7px 0 16px;border:1px solid #ccd;border-radius:12px;font-size:16px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:#d90429;color:#fff;font-size:17px;font-weight:bold;cursor:pointer}
+.btn2{background:#071a3a;margin-top:10px}
+#inicio{display:none}
+.tema{background:#fff;color:#14213d;border-radius:18px;padding:20px;margin:14px 0}
+.tema h3{margin:0 0 6px}
+.tema p{color:#555;margin:0 0 14px}
+.gratis{color:#0a8a3a;font-weight:bold}
+.prox{opacity:.65}
+</style>
+</head>
+<body>
+<div class="top">ACADEMIA DIGITAL</div>
+
+<div class="wrap" id="ingreso">
+  <div class="logo">
+    <h1>CH <span>GROUP</span></h1>
+    <p>Formación en salud y emergencias</p>
+  </div>
+  <div class="card">
+    <label>Nombre completo</label>
+    <input id="nombre" placeholder="Escribe tu nombre">
+    <label>Correo electrónico</label>
+    <input id="correo" type="email" placeholder="tucorreo@gmail.com">
+    <label>Contraseña</label>
+    <input id="clave" type="password" placeholder="********">
+    <button onclick="entrar()">Ingresar</button>
+    <button class="btn2" onclick="entrar()">Registrarme gratis</button>
+  </div>
+</div>
+
+<div class="wrap" id="inicio">
+  <div class="logo">
+    <h1>CH <span>GROUP</span></h1>
+    <p id="saludo">Bienvenido</p>
+  </div>
+
+  <div class="tema">
+    <h3>❤️ RCP</h3>
+    <p>Reanimación cardiopulmonar · 40 horas</p>
+    <p class="gratis">GRATIS</p>
+    <button>Empezar curso</button>
+  </div>
+
+  <div class="tema prox">
+    <h3>🚑 Primeros auxilios</h3>
+    <p>Próximamente</p>
+  </div>
+
+  <div class="tema prox">
+    <h3>🩸 Control de hemorragias</h3>
+    <p>Próximamente</p>
+  </div>
+</div>
+
+<script>
+function entrar(){
+  var n=document.getElementById('nombre').value;
+  document.getElementById('ingreso').style.display='none';
+  document.getElementById('inicio').style.display='block';
+  document.getElementById('saludo').textContent=n?'Hola, '+n:'Bienvenido';
+}
+</script>
+</body>
+</html>
