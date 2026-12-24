@@ -21,7 +21,6 @@ input{width:100%;padding:16px;margin:7px 0;border:0;border-radius:10px;font-size
 .clave span{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:21px;cursor:pointer;color:#111}
 .olvide{text-align:right;color:#ef4444;font-size:13px;margin:2px 2px 14px;cursor:pointer}
 button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-size:17px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.45}
 .ingresar{background:linear-gradient(90deg,#dc2626,#ef4444);color:#fff}
 .crear{background:transparent;color:#fff;border:1px solid #ef4444}
 .aprende{margin:26px 0;padding:16px;border:1px solid #334155;border-radius:14px;background:rgba(15,23,42,.75)}
@@ -41,7 +40,6 @@ button:disabled{opacity:.45}
 .nav b{color:#ef4444}
 .volver{text-align:left;color:#ef4444;font-weight:bold;cursor:pointer;font-size:17px}
 .modulo{display:flex;gap:14px;align-items:center;text-align:left;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:16px;margin:11px 0;cursor:pointer}
-.modulo.bloqueado{opacity:.45}
 .numero{background:#dc2626;border-radius:50%;width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-weight:bold;flex:none}
 .modulo small{color:#94a3b8}
 .barra{height:12px;background:#1e293b;border-radius:99px;overflow:hidden;margin:10px 0}
@@ -57,4 +55,208 @@ button:disabled{opacity:.45}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mini{background:#1e293b;border-radius:12px;padding:12px;font-size:14px}
 .tituloSeccion{text-align:left;margin:26px 0 6px}
-.pregunta{text-align:left;background:#1e293b;border:1px solid #334155;border-radius:15px;padding:16px;margin:11px 0;line-height:1.5
+</style>
+</head>
+<body>
+
+<div id="login" class="pantalla">
+<img class="logo" src="icon-512.png.png">
+<h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
+<h1>Bienvenido</h1>
+<p class="sub">Inicia sesión para continuar con tu capacitación</p>
+<input id="loginCorreo" type="email" placeholder="👤  Usuario / correo">
+<div class="clave"><input id="loginClave" type="password" placeholder="🔒  Contraseña"><span onclick="verClave('loginClave',this)">👁️</span></div>
+<div class="olvide" onclick="mostrar('olvido')">¿Olvidaste tu contraseña?</div>
+<button class="ingresar" onclick="ingresar()">Ingresar &nbsp;›</button>
+<p>¿No tienes una cuenta?</p>
+<button class="crear" onclick="mostrar('registro')">👤+ Crear cuenta gratis</button>
+<div class="aprende">🎓 <b>Aprende gratis,</b><br><span class="rojoTxt">certifícate</span> cuando tú quieras.</div>
+<p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
+</div>
+
+<div id="olvido" class="pantalla">
+<div class="volver" onclick="mostrar('login')">‹ Atrás</div>
+<img class="logo" src="icon-512.png.png" style="margin-top:18px">
+<h1 style="font-size:30px">Recuperar contraseña</h1>
+<p class="sub">Escribe el correo con el que te registraste en este equipo y crea una clave nueva.</p>
+<input id="olvCorreo" type="email" placeholder="✉️  Correo registrado">
+<div class="clave"><input id="olvClave" type="password" placeholder="🔒  Nueva contraseña"><span onclick="verClave('olvClave',this)">👁️</span></div>
+<button class="ingresar" onclick="recuperar()">Guardar nueva contraseña</button>
+<button class="crear" onclick="mostrar('login')">‹ Volver a ingresar</button>
+</div>
+
+<div id="registro" class="pantalla">
+<div class="volver" onclick="mostrar('login')">‹ Atrás</div>
+<img class="logo" src="icon-512.png.png" style="margin-top:18px">
+<h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
+<h1>Crear cuenta</h1>
+<p class="sub">Regístrate gratis para comenzar</p>
+<input id="regNombre" type="text" placeholder="👤  Nombre completo">
+<input id="regCorreo" type="email" placeholder="✉️  Correo electrónico">
+<div class="clave"><input id="regClave" type="password" placeholder="🔒  Crear contraseña"><span onclick="verClave('regClave',this)">👁️</span></div>
+<button class="ingresar" onclick="registrar()">Crear mi cuenta &nbsp;›</button>
+<p>¿Ya tienes cuenta?</p>
+<button class="crear" onclick="mostrar('login')">Ingresar</button>
+<p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
+</div>
+
+<div id="app" class="pantalla">
+<div class="top">
+<div><img src="icon-512.png.png"><div><b>CH GROUP</b><br><span class="rojoTxt">ACADEMIA DIGITAL</span></div></div>
+<div style="text-align:right">🔔 &nbsp; ⭕<br><b id="saludo">Hola, Usuario</b><br><small>¿Qué quieres aprender hoy?</small></div>
+</div>
+<input class="buscador" placeholder="🔍 Buscar temas...">
+<div class="tarjeta">
+<span class="etiqueta">DISPONIBLE AHORA</span>
+<h1>RCP</h1>
+<p>Reanimación Cardiopulmonar</p>
+<button class="ingresar" onclick="mostrar('curso')">Comenzar capacitación &nbsp;›</button>
+</div>
+<h3 style="text-align:left">TEMAS DE CAPACITACIÓN</h3>
+<div class="grid">
+<div class="tema activo" onclick="mostrar('curso')">❤️<br>RCP<small>Disponible<br><span class="rojoTxt">Ingresar ›</span></small></div>
+<div class="tema">🔒<br>PRIMEROS AUXILIOS<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>HEMORRAGIAS<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>VÍA AÉREA<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>RESCATE VEHICULAR<small>PRÓXIMAMENTE</small></div>
+<div class="tema">🔒<br>MATERIALES PELIGROSOS<small>PRÓXIMAMENTE</small></div>
+</div>
+<button class="crear" onclick="salir()">Cerrar sesión</button>
+<div class="nav"><b>⌂<br>Inicio</b><span>📖<br>Cursos</span><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
+<div id="curso" class="pantalla">
+<div class="volver" onclick="mostrar('app')">‹ Atrás</div>
+<div class="tarjeta" style="margin-top:16px">
+<span class="etiqueta">GRATIS · 40 HORAS · AHA 2025</span>
+<h1>RCP</h1>
+<p>Reanimación Cardiopulmonar</p>
+<p>Contenido actualizado según las guías AHA 2025 de RCP y atención cardiovascular de emergencia.</p>
+</div>
+<h3 id="textoProgreso" style="text-align:left">TU PROGRESO · 0%</h3>
+<div class="barra"><div id="barraProgreso"></div></div>
+<h3 style="text-align:left">CONTENIDO DEL CURSO</h3>
+<div class="modulo" onclick="mostrar('leccion')"><div class="numero" id="num1">1</div><div><b>Fundamentos y seguridad</b><br><small>Escena 360°, respuesta, respiración y pulso</small></div></div>
+<div class="modulo"><div class="numero">2</div><div><b>Cadena de supervivencia única</b><br><small>Una sola cadena para adultos, niños, dentro y fuera del hospital · AHA 2025</small></div></div>
+<div class="modulo"><div class="numero">3</div><div><b>RCP de alta calidad en adultos</b><br><small>100 a 120 por minuto · 5 a 6 cm · expansión completa · pausas menores de 10 segundos · 30:2</small></div></div>
+<div class="modulo"><div class="numero">4</div><div><b>Uso del DEA</b><br><small>Encender, parches sobre piel, nadie toca en análisis y descarga, reanudar RCP de inmediato</small></div></div>
+<div class="modulo"><div class="numero">5</div><div><b>RCP en niños y lactantes</b><br><small>Lactante: talón de una mano o dos pulgares rodeando el tórax. Ya no dos dedos · AHA 2025</small></div></div>
+<div class="modulo"><div class="numero">6</div><div><b>Atragantamiento</b><br><small>Adulto y niño: 5 golpes en espalda + 5 compresiones abdominales. Lactante: 5 + 5 torácicas · AHA 2025</small></div></div>
+<div class="modulo"><div class="numero">7</div><div><b>Emergencia por opioides</b><br><small>Reconocimiento, RCP y naloxona sin retrasar las compresiones · AHA 2025</small></div></div>
+<button class="crear" disabled>🔒 Evaluación final · 20 preguntas</button>
+<p class="pie">Completa los módulos para desbloquear la evaluación.<br>Apruebas con 16 de 20.</p>
+<div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
+<div id="leccion" class="pantalla">
+<div class="volver" onclick="mostrar('curso')">‹ Atrás</div>
+<span class="etiqueta" style="margin-top:16px">MÓDULO 1 · AHA 2025</span>
+<h1 style="font-size:30px">Fundamentos y seguridad</h1>
+<p class="sub">Antes de comprimir, hay que reconocer bien el paro y no convertirse en otra víctima.</p>
+
+<div class="paso"><b>1. Seguridad de la escena · revisión 360°</b><br><br>
+👆 <b>Arriba:</b> cables, objetos que puedan caer, estructuras inestables.<br>
+👇 <b>Abajo:</b> líquidos, sangre, vidrios, piso resbaloso, cables en el suelo.<br>
+👈👉 <b>A los lados:</b> tránsito, fuego, humo, animales, personas agresivas.<br>
+🔄 <b>Detrás de ti:</b> tu ruta de salida y por dónde llegará la ayuda.<br><br>
+Si la escena no es segura, no entres. Pide ayuda especializada y espera.</div>
+
+<div class="paso"><b>2. Comprueba si responde</b><br>Toca firmemente los hombros y grita cerca del oído: <b>“¿Está bien? ¿Me escucha?”</b><br>Si responde, déjalo en la posición en que lo encontraste si no hay peligro, vigílalo y pide ayuda.</div>
+
+<div class="paso"><b>3. Activa ayuda de inmediato</b><br>Si no responde, grita pidiendo ayuda. Señala a una persona concreta: <b>“Usted, llame a emergencias y traiga un DEA”</b>.<br>Si estás solo, llama en altavoz sin alejarte de la víctima.</div>
+
+<div class="paso"><b>4. Verifica respiración Y pulso al mismo tiempo</b><br>Máximo <b>10 segundos</b>, las dos cosas a la vez:<br><br>
+👀 <b>Respiración:</b> mira si el pecho se eleva de forma normal y regular.<br>
+✋ <b>Pulso adulto y niño:</b> carotídeo, al lado de la tráquea.<br>
+👶 <b>Pulso lactante:</b> braquial, en la cara interna del brazo.</div>
+
+<div class="paso"><b>5. Decide sin demorarte</b><br>
+✅ Respira normal y tiene pulso: vigila y espera ayuda.<br>
+❌ No respira normal, no tiene pulso o tienes duda: <b>inicia RCP de inmediato</b> y usa el DEA en cuanto llegue.</div>
+
+<h3 class="tituloSeccion">🎥 VIDEO · CÓMO SE HACE</h3>
+<div class="video"><div class="play">▶</div><b>Video de práctica del Módulo 1</b><br>Revisión 360°, respuesta, respiración y pulso<br><small>Próximamente</small></div>
+
+<h3 class="tituloSeccion">🗺️ MAPA CONCEPTUAL</h3>
+<div class="mapa">
+<div class="caja">¿ESCENA SEGURA? · 360°</div><div class="flecha">↓</div>
+<div class="caja">¿RESPONDE?</div><div class="flecha">↓ No</div>
+<div class="caja">PIDE AYUDA + DEA</div><div class="flecha">↓</div>
+<div class="dos"><div class="mini">👀<br><b>Respiración</b><br>¿Normal?</div><div class="mini">✋<br><b>Pulso</b><br>¿Presente?</div></div>
+<div class="flecha">↓ Máximo 10 segundos</div>
+<div class="caja">SI FALTA ALGO O DUDAS → RCP YA</div>
+</div>
+
+<div class="nota">⚠️ <b>Para tener en cuenta</b><br>
+• El jadeo o boqueo agónico NO es respiración normal.<br>
+• No busques el pulso más de 10 segundos.<br>
+• Si tienes duda del pulso, comprime.<br>
+• Señala a una persona concreta para llamar y traer el DEA, no grites al aire.<br>
+• Tu seguridad va primero: un rescatador lesionado son dos víctimas.</div>
+
+<button class="ingresar" onclick="completar1()">✓ Marcar lección completada</button>
+<button class="crear" onclick="mostrar('curso')">‹ Volver al curso</button>
+<div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+function mostrar(id){
+  ['login','registro','app','curso','leccion','olvido'].forEach(x=>document.getElementById(x).style.display='none');
+  document.getElementById(id).style.display='block';
+  window.scrollTo(0,0);
+}
+function verClave(id,ojo){
+  const c=document.getElementById(id);
+  c.type=c.type==='password'?'text':'password';
+  ojo.textContent=c.type==='password'?'👁️':'🙈';
+}
+function registrar(){
+  const nombre=regNombre.value.trim(),correo=regCorreo.value.trim().toLowerCase(),clave=regClave.value;
+  if(!nombre||!correo||!clave){alert('Completa las 3 casillas');return;}
+  localStorage.setItem('usuario_'+correo,JSON.stringify({nombre,correo,clave}));
+  entrar(nombre);
+}
+function ingresar(){
+  const correo=loginCorreo.value.trim().toLowerCase(),clave=loginClave.value;
+  const datos=localStorage.getItem('usuario_'+correo);
+  if(!datos){alert('Ese correo no está registrado. Crea tu cuenta gratis.');return;}
+  const u=JSON.parse(datos);
+  if(u.clave!==clave){alert('Contraseña incorrecta');return;}
+  entrar(u.nombre);
+}
+function recuperar(){
+  const correo=olvCorreo.value.trim().toLowerCase(),clave=olvClave.value;
+  const datos=localStorage.getItem('usuario_'+correo);
+  if(!datos){alert('Ese correo no está registrado en este equipo.');return;}
+  if(!clave){alert('Escribe la nueva contraseña');return;}
+  const u=JSON.parse(datos);u.clave=clave;
+  localStorage.setItem('usuario_'+correo,JSON.stringify(u));
+  alert('Contraseña actualizada. Ya puedes ingresar.');
+  mostrar('login');
+}
+function entrar(nombre){
+  localStorage.setItem('sesion',nombre);
+  saludo.textContent='Hola, '+nombre;
+  mostrar('app');
+}
+function salir(){localStorage.removeItem('sesion');mostrar('login');}
+function actualizarProgreso(){
+  const hecho=localStorage.getItem('modulo1')==='ok';
+  const pct=hecho?14:0;
+  textoProgreso.textContent='TU PROGRESO · '+pct+'%';
+  barraProgreso.style.width=pct+'%';
+  num1.textContent=hecho?'✓':'1';
+}
+function completar1(){
+  localStorage.setItem('modulo1','ok');
+  actualizarProgreso();
+  alert('¡Módulo 1 completado!');
+  mostrar('curso');
+}
+actualizarProgreso();
+const sesion=localStorage.getItem('sesion');
+if(sesion) entrar(sesion);
+</script>
+</body>
+</html>
