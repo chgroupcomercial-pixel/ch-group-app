@@ -60,7 +60,6 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 </style>
 </head>
 <body>
-
 <div id="login" class="pantalla">
 <img class="logo" src="icon-512.png.png">
 <h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
@@ -75,7 +74,6 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <div class="aprende">🎓 <b>Aprende gratis,</b><br><span class="rojoTxt">certifícate</span> cuando tú quieras.</div>
 <p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
 </div>
-
 <div id="olvido" class="pantalla">
 <div class="volver" onclick="mostrar('login')">‹ Atrás</div>
 <img class="logo" src="icon-512.png.png" style="margin-top:18px">
@@ -88,7 +86,6 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <button class="ingresar" onclick="recuperar()">Guardar nueva contraseña</button>
 <button class="crear" onclick="mostrar('login')">‹ Volver a ingresar</button>
 </div>
-
 <div id="registro" class="pantalla">
 <div class="volver" onclick="mostrar('login')">‹ Atrás</div>
 <img class="logo" src="icon-512.png.png" style="margin-top:18px">
@@ -105,7 +102,6 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <button class="crear" onclick="mostrar('login')">Ingresar</button>
 <p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
 </div>
-
 <div id="admin" class="pantalla">
 <div class="volver" onclick="salir()">‹ Cerrar sesión</div>
 <img class="logo" src="icon-512.png.png" style="margin-top:18px">
@@ -115,7 +111,6 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <div id="listaAlumnos"></div>
 <button class="crear" onclick="mostrar('app')">Ir a la app ›</button>
 </div>
-
 <div id="app" class="pantalla">
 <div class="top">
 <div><img src="icon-512.png.png"><div><b>CH GROUP</b><br><span class="rojoTxt">ACADEMIA DIGITAL</span></div></div>
@@ -141,7 +136,6 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <button class="crear" onclick="salir()">Cerrar sesión</button>
 <div class="nav"><b>⌂<br>Inicio</b><span onclick="abrirCurso()">📖<br>Cursos</span><span onclick="abrirCurso()">📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
 </div>
-
 <div id="proceso" class="pantalla">
 <div class="volver" onclick="mostrar('app')">‹ Atrás</div>
 <img class="logo" src="icon-512.png.png" style="margin-top:30px">
@@ -152,7 +146,6 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <button class="ingresar" onclick="mostrar('app')">‹ Volver a los cursos</button>
 <p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
 </div>
-
 <div id="curso" class="pantalla">
 <div class="volver" onclick="mostrar('app')">‹ Atrás</div>
 <div class="tarjeta" style="margin-top:16px">
@@ -180,21 +173,17 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <p class="pie">Completa los módulos para desbloquear la evaluación.<br>Apruebas con 16 de 20.</p>
 <div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
 </div>
-
 <div id="leccion" class="pantalla"><div id="contenidoLeccion"></div>
 <div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
 </div>
-
 <div id="certificado" class="pantalla">
 <div class="volver" onclick="abrirCurso()">‹ Atrás</div>
 <div id="contenidoCertificado" style="margin-top:16px"></div>
 </div>
-
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 const ADMIN_CORREO='admin@bls.com',ADMIN_CLAVE='Admin2026';
 const EMAILJS_SERVICE='',EMAILJS_TEMPLATE='',EMAILJS_PUBLIC_KEY='';
-
 const M=[
 {t:"Fundamentos y seguridad",s:"Escena 360°, respuesta, respiración y pulso",c:["Seguridad 360 grados antes del contacto. Si no es segura, no ingresar.","Respuesta, activación con órdenes dirigidas y DEA en paralelo.","Respiración y pulso máximo 10 segundos. Gasping es paro. Ante duda, comprimir.","Compresiones 100 a 120 por minuto, 5 a 6 cm, expansión completa, pausas menores de 10 segundos.","Ventilación 1 segundo, solo elevar pecho, 30 a 2. Sin barrera o entrenamiento, solo compresiones.","DEA: encender, electrodos, nadie toca en análisis, verificar alejamiento y comprimir 2 minutos tras descarga.","Posición lateral si respira normal e inconsciente sin trauma, con vigilancia continua."],tips:["Frase ancla: reconocer, activar, comprimir, desfibrilar.","Cronometrar hasta la primera compresión.","Corregir buscar pulso tras la descarga."]},
 {t:"Cadena de supervivencia única",s:"Una sola cadena para adultos, niños, dentro y fuera del hospital · AHA 2025",c:["Reconocer el paro y activar la respuesta de emergencia.","RCP de alta calidad inmediata.","Desfibrilación rápida con DEA.","Soporte vital avanzado y traslado.","Cuidados posparo y recuperación.","La misma cadena aplica en adulto, niño, dentro y fuera del hospital.","Cada eslabón depende del anterior: sin reconocimiento no hay compresión precoz."],tips:["Enseñar la cadena como una sola historia.","Cronometrar reconocimiento a primera compresión.","Corregir saltarse la activación."]},
@@ -217,7 +206,6 @@ const Q=[
 ];
 function quiz(i){return Q[i].map((s,n)=>{let p=s.split("|"),o=p.slice(1),r=n%4,a=o.slice(r).concat(o.slice(0,r));return[p[0],a,a.indexOf(p[1])]})}
 let desbloqueado=+localStorage.getItem('blsUnlocked')||0;
-
 function mostrar(id){
 ['login','registro','app','curso','leccion','olvido','admin','certificado','proceso'].forEach(x=>document.getElementById(x).style.display='none');
 document.getElementById(id).style.display='block';window.scrollTo(0,0);}
@@ -286,7 +274,6 @@ if(correo)localStorage.setItem('sesionCorreo',correo);
 saludo.textContent='Hola, '+nombre;
 btnAdmin.style.display=localStorage.getItem('sesionCorreo')===ADMIN_CORREO?'block':'none';mostrar('app');}
 function salir(){localStorage.removeItem('sesion');localStorage.removeItem('sesionCorreo');btnAdmin.style.display='none';mostrar('login');}
-
 function abrirCurso(){
 desbloqueado=+localStorage.getItem('blsUnlocked')||0;
 const hechos=Math.min(desbloqueado,8),pct=Math.round(hechos/8*100);
@@ -298,7 +285,6 @@ btnFinal.textContent=desbloqueado>=7?'📝 Evaluación final · 20 preguntas':'�
 btnFinal.disabled=desbloqueado<7;
 btnCertificado.textContent=localStorage.getItem('blsCertificate')?'🎓 Ver mi certificado':'🔒 Certificado';
 mostrar('curso');}
-
 const leccion1=`
 <div class="paso"><b>🎯 Objetivos de aprendizaje</b><br>
 Al finalizar serás capaz de:<br>
@@ -428,7 +414,6 @@ Uno arriba a la derecha bajo clavícula, otro abajo a la izquierda bajo la axila
 <button class="crear" onclick="alert('Casi 😅 Primero la escena segura')">Empezar a comprimir</button>
 <button class="crear" onclick="alert('¡Correcto! ✅ Primero la escena segura')">Que la escena sea segura</button>
 <button class="crear" onclick="alert('Casi 😅 El pulso máximo 10 segundos')">Buscar el pulso 1 minuto</button></div>`;
-
 function abrirModulo(i){
 if(i>desbloqueado){alert('🔒 Aprueba el módulo anterior con 80%');return;}
 const m=M[i];
@@ -451,7 +436,6 @@ ${quiz(i).map((q,n)=>`<div class="pregunta"><small class="rojoTxt"><b>Pregunta $
 <div class="resultado" id="resultado"></div>
 <button class="crear" onclick="abrirCurso()">‹ Volver al curso</button>`;
 mostrar('leccion');}
-
 function calificar(i){
 let s=0;
 quiz(i).forEach((q,n)=>{
@@ -473,7 +457,6 @@ if(i===desbloqueado&&desbloqueado<8){desbloqueado++;localStorage.setItem('blsUnl
 r.innerHTML=`<span class="rojoTxt">❌ NO APROBADO: ${s} de 20 (${pct}%). Necesitas 80% (16 de 20).</span>
 <br><button class="ingresar" onclick="abrirModulo(${i})">Hacerlo nuevamente</button>`;}
 r.scrollIntoView({behavior:'smooth'});}
-
 function guardarCertificado(score){
 const correo=localStorage.getItem('sesionCorreo');
 const u=JSON.parse(localStorage.getItem('usuario_'+correo)||'{}');
@@ -504,7 +487,6 @@ contenidoCertificado.innerHTML=`
 <button class="ingresar" onclick="window.print()">Imprimir / Guardar en PDF</button>
 <button class="crear" onclick="abrirCurso()">‹ Volver al curso</button>`;
 mostrar('certificado');}
-
 const sesion=localStorage.getItem('sesion');
 if(sesion) entrar(sesion,localStorage.getItem('sesionCorreo'));
 </script>
