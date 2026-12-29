@@ -49,12 +49,9 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 .nota{text-align:left;background:#450a0a;border:1px solid #ef4444;border-radius:15px;padding:16px;margin:16px 0;line-height:1.6}
 .video{background:#000;border:2px dashed #ef4444;border-radius:16px;padding:42px 16px;margin:14px 0;color:#cbd5e1}
 .video .play{font-size:54px;color:#ef4444}
-.mapa{background:#0f172a;border:1px solid #ef4444;border-radius:16px;padding:18px;margin:14px 0;line-height:1.5}
-.caja{background:#7f1d1d;border:1px solid #ef4444;border-radius:12px;padding:11px;font-weight:bold}
-.flecha{color:#ef4444;font-size:22px;font-weight:bold}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mini{background:#1e293b;border-radius:12px;padding:12px;font-size:14px}
 .tituloSeccion{text-align:left;margin:26px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+td,th{border:1px solid #475569;padding:7px;text-align:left}
 </style>
 </head>
 <body>
@@ -108,13 +105,13 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <input class="buscador" placeholder="🔍 Buscar temas...">
 <div class="tarjeta">
 <span class="etiqueta">DISPONIBLE AHORA</span>
-<h1>RCP</h1>
-<p>Reanimación Cardiopulmonar</p>
+<h1>BLS</h1>
+<p>Soporte Vital Básico</p>
 <button class="ingresar" onclick="mostrar('curso')">Comenzar capacitación &nbsp;›</button>
 </div>
 <h3 style="text-align:left">TEMAS DE CAPACITACIÓN</h3>
 <div class="grid">
-<div class="tema activo" onclick="mostrar('curso')">❤️<br>RCP<small>Disponible<br><span class="rojoTxt">Ingresar ›</span></small></div>
+<div class="tema activo" onclick="mostrar('curso')">❤️<br>BLS<small>Disponible<br><span class="rojoTxt">Ingresar ›</span></small></div>
 <div class="tema">🔒<br>PRIMEROS AUXILIOS<small>PRÓXIMAMENTE</small></div>
 <div class="tema">🔒<br>HEMORRAGIAS<small>PRÓXIMAMENTE</small></div>
 <div class="tema">🔒<br>VÍA AÉREA<small>PRÓXIMAMENTE</small></div>
@@ -128,79 +125,73 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <div id="curso" class="pantalla">
 <div class="volver" onclick="mostrar('app')">‹ Atrás</div>
 <div class="tarjeta" style="margin-top:16px">
-<span class="etiqueta">GRATIS · 40 HORAS · AHA 2025</span>
-<h1>RCP</h1>
-<p>Reanimación Cardiopulmonar</p>
-<p>Contenido actualizado según las guías AHA 2025 de RCP y atención cardiovascular de emergencia.</p>
+<span class="etiqueta">GRATIS · 5 MÓDULOS</span>
+<h1>BLS</h1>
+<p>Soporte Vital Básico</p>
+<p>Adulto, niño y lactante, ventilación con barrera, DEA, equipo, situaciones especiales y marco legal.</p>
 </div>
 <h3 id="textoProgreso" style="text-align:left">TU PROGRESO · 0%</h3>
 <div class="barra"><div id="barraProgreso"></div></div>
 <h3 style="text-align:left">CONTENIDO DEL CURSO</h3>
-<div class="modulo" onclick="mostrar('leccion')"><div class="numero" id="num1">1</div><div><b>Fundamentos y seguridad</b><br><small>Escena 360°, respuesta, respiración y pulso</small></div></div>
-<div class="modulo"><div class="numero">2</div><div><b>Cadena de supervivencia única</b><br><small>Una sola cadena para adultos, niños, dentro y fuera del hospital · AHA 2025</small></div></div>
-<div class="modulo"><div class="numero">3</div><div><b>RCP de alta calidad en adultos</b><br><small>100 a 120 por minuto · 5 a 6 cm · expansión completa · pausas menores de 10 segundos · 30:2</small></div></div>
-<div class="modulo"><div class="numero">4</div><div><b>Uso del DEA</b><br><small>Encender, parches sobre piel, nadie toca en análisis y descarga, reanudar RCP de inmediato</small></div></div>
-<div class="modulo"><div class="numero">5</div><div><b>RCP en niños y lactantes</b><br><small>Lactante: talón de una mano o dos pulgares rodeando el tórax. Ya no dos dedos · AHA 2025</small></div></div>
-<div class="modulo"><div class="numero">6</div><div><b>Atragantamiento</b><br><small>Adulto y niño: 5 golpes en espalda + 5 compresiones abdominales. Lactante: 5 + 5 torácicas · AHA 2025</small></div></div>
-<div class="modulo"><div class="numero">7</div><div><b>Emergencia por opioides</b><br><small>Reconocimiento, RCP y naloxona sin retrasar las compresiones · AHA 2025</small></div></div>
-<button class="crear" disabled>🔒 Evaluación final · 20 preguntas</button>
-<p class="pie">Completa los módulos para desbloquear la evaluación.<br>Apruebas con 16 de 20.</p>
+<div id="listaModulos"></div>
+<button class="crear" disabled>🔒 Evaluación final</button>
+<p class="pie">Completa los 5 módulos para desbloquear la evaluación.</p>
 <div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
 </div>
 
 <div id="leccion" class="pantalla">
 <div class="volver" onclick="mostrar('curso')">‹ Atrás</div>
-<span class="etiqueta" style="margin-top:16px">MÓDULO 1 · AHA 2025</span>
-<h1 style="font-size:30px">Fundamentos y seguridad</h1>
-<p class="sub">Antes de comprimir, hay que reconocer bien el paro y no convertirse en otra víctima.</p>
-
-<div class="paso"><b>1. Seguridad de la escena · revisión 360°</b><br><br>
-👆 <b>Arriba:</b> cables, objetos que puedan caer, estructuras inestables.<br>
-👇 <b>Abajo:</b> líquidos, sangre, vidrios, piso resbaloso, cables en el suelo.<br>
-👈👉 <b>A los lados:</b> tránsito, fuego, humo, animales, personas agresivas.<br>
-🔄 <b>Detrás de ti:</b> tu ruta de salida y por dónde llegará la ayuda.<br><br>
-Si la escena no es segura, no entres. Pide ayuda especializada y espera.</div>
-
-<div class="paso"><b>2. Comprueba si responde</b><br>Toca firmemente los hombros y grita cerca del oído: <b>“¿Está bien? ¿Me escucha?”</b><br>Si responde, déjalo en la posición en que lo encontraste si no hay peligro, vigílalo y pide ayuda.</div>
-
-<div class="paso"><b>3. Activa ayuda de inmediato</b><br>Si no responde, grita pidiendo ayuda. Señala a una persona concreta: <b>“Usted, llame a emergencias y traiga un DEA”</b>.<br>Si estás solo, llama en altavoz sin alejarte de la víctima.</div>
-
-<div class="paso"><b>4. Verifica respiración Y pulso al mismo tiempo</b><br>Máximo <b>10 segundos</b>, las dos cosas a la vez:<br><br>
-👀 <b>Respiración:</b> mira si el pecho se eleva de forma normal y regular.<br>
-✋ <b>Pulso adulto y niño:</b> carotídeo, al lado de la tráquea.<br>
-👶 <b>Pulso lactante:</b> braquial, en la cara interna del brazo.</div>
-
-<div class="paso"><b>5. Decide sin demorarte</b><br>
-✅ Respira normal y tiene pulso: vigila y espera ayuda.<br>
-❌ No respira normal, no tiene pulso o tienes duda: <b>inicia RCP de inmediato</b> y usa el DEA en cuanto llegue.</div>
-
-<h3 class="tituloSeccion">🎥 VIDEO · CÓMO SE HACE</h3>
-<div class="video"><div class="play">▶</div><b>Video de práctica del Módulo 1</b><br>Revisión 360°, respuesta, respiración y pulso<br><small>Próximamente</small></div>
-
-<h3 class="tituloSeccion">🗺️ MAPA CONCEPTUAL</h3>
-<div class="mapa">
-<div class="caja">¿ESCENA SEGURA? · 360°</div><div class="flecha">↓</div>
-<div class="caja">¿RESPONDE?</div><div class="flecha">↓ No</div>
-<div class="caja">PIDE AYUDA + DEA</div><div class="flecha">↓</div>
-<div class="dos"><div class="mini">👀<br><b>Respiración</b><br>¿Normal?</div><div class="mini">✋<br><b>Pulso</b><br>¿Presente?</div></div>
-<div class="flecha">↓ Máximo 10 segundos</div>
-<div class="caja">SI FALTA ALGO O DUDAS → RCP YA</div>
-</div>
-
-<div class="nota">⚠️ <b>Para tener en cuenta</b><br>
-• El jadeo o boqueo agónico NO es respiración normal.<br>
-• No busques el pulso más de 10 segundos.<br>
-• Si tienes duda del pulso, comprime.<br>
-• Señala a una persona concreta para llamar y traer el DEA, no grites al aire.<br>
-• Tu seguridad va primero: un rescatador lesionado son dos víctimas.</div>
-
-<div class="nota"><b>🧠 Pregunta rápida</b><br><br>¿Qué es lo primero que revisas al llegar?<br><br><button class="crear" onclick="alert('Casi 😅 Primero la escena segura')">Empezar a comprimir</button><button class="crear" onclick="alert('¡Correcto! ✅ Primero la escena segura')">Que la escena sea segura</button><button class="crear" onclick="alert('Casi 😅 El pulso máximo 10 segundos')">Buscar el pulso 1 minuto</button></div><button class="ingresar" onclick="completar1()">✓ Marcar lección completada</button>
+<div id="contenidoLeccion"></div>
+<button class="ingresar" onclick="completar()">✓ Marcar módulo completado</button>
 <button class="crear" onclick="mostrar('curso')">‹ Volver al curso</button>
 <div class="nav"><span onclick="mostrar('app')">⌂<br>Inicio</span><b>📖<br>Cursos</b><span>📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
 </div>
 
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+const modulos=[
+{titulo:"Soporte vital básico en el adulto",resumen:"Cadena de supervivencia, reconocimiento, RCP y DEA",html:`
+<span class="etiqueta">MÓDULO 1</span><h1 style="font-size:30px">Soporte vital básico en el adulto</h1>
+<p class="sub">Reconocer el paro, activar ayuda, comprimir con calidad y desfibrilar lo antes posible.</p>
+<div class="paso"><b>Cadena de supervivencia</b><br>Reconocer y activar emergencias · RCP de calidad · Desfibrilación precoz con DEA · Soporte vital avanzado · Cuidados tras recuperar pulso · Recuperación.</div>
+<div class="paso"><b>Reconocimiento y activación</b><br>Seguridad de la escena. Tocar hombros y preguntar en voz alta. Respiración y pulso en máximo 10 segundos; el gasping no es respiración normal. Llamar al 123 y pedir un DEA indicando lugar y qué ocurrió.</div>
+<div class="paso"><b>RCP de alta calidad</b><br>Centro del pecho, mitad inferior del esternón. 100 a 120 por minuto, 5 a 6 cm, expansión completa, pausas menores a 10 segundos, relación 30:2. Ventilación de 1 segundo hasta ver subir el pecho. Rotar cada 2 minutos.</div>
+<div class="paso"><b>DEA</b><br>Encender y seguir la voz. Pecho descubierto y seco, electrodos arriba a la derecha y al lado izquierdo bajo la axila. Nadie toca al analizar ni al descargar. Tras descargar, comprimir de inmediato 2 minutos sin buscar pulso.</div>
+<div class="nota">⚠️ Vello excesivo: afeitar o cambiar electrodos. Parche de medicamento: retirar y limpiar. Marcapasos: electrodo a mínimo 8 cm. Víctima mojada: secar.</div>
+<div class="paso"><b>Posición lateral de seguridad</b><br>Si respira normal pero sigue inconsciente, de lado con vía aérea abierta y vigilancia permanente.</div>`},
+{titulo:"RCP pediátrica, ventilación y OVACE",resumen:"Niño y lactante, bolsa mascarilla y atragantamiento",html:`
+<span class="etiqueta">MÓDULO 2</span><h1 style="font-size:30px">RCP pediátrica, ventilación y OVACE</h1>
+<p class="sub">En niños el paro suele venir de falta de oxígeno: ventilar es prioritario.</p>
+<div class="paso"><b>Niño, 1 año a pubertad</b><br>30:2 solo, 15:2 entre dos. 100 a 120 por minuto, unos 5 cm, una o dos manos. Pulso en cuello o ingle. Solo y colapso no presenciado: 2 minutos de RCP antes de activar.</div>
+<div class="paso"><b>Lactante, menor de 1 año</b><br>30:2 solo, 15:2 entre dos. Unos 4 cm. Dos dedos solo; dos pulgares rodeando el tórax entre dos. Pulso en brazo o ingle. Cabeza en posición neutra.</div>
+<div class="paso"><b>DEA pediátrico</b><br>Electrodos con atenuador de 1 a 8 años si hay; si no, de adulto. Si se tocarían, anteroposterior. Manual: 2 julios/kg y luego 4 julios/kg.</div>
+<div class="paso"><b>Bolsa mascarilla</b><br>Técnica C-E con un reanimador. Entre dos: uno sella con ambas manos, otro ventila. 1 segundo por ventilación, solo hasta ver subir el pecho. No hiperventilar.</div>
+<div class="paso"><b>OVACE</b><br>Grave: no habla, no tose fuerte, no respira. Adulto y niño: Heimlich abdominal; embarazo avanzado u obesidad: torácicas. Lactante: 5 golpes en espalda y 5 compresiones torácicas, nunca abdominales. Inconsciente: RCP desde compresiones, mirar la boca antes de ventilar, nunca barrido a ciegas.</div>`},
+{titulo:"Equipo, situaciones especiales y ética",resumen:"Liderazgo, ahogamiento, trauma, anafilaxia, opioides e hipotermia",html:`
+<span class="etiqueta">MÓDULO 3</span><h1 style="font-size:30px">Equipo, situaciones especiales y ética</h1>
+<div class="paso"><b>Equipo</b><br>Líder que coordina, roles definidos, comunicación en bucle cerrado, rotación cada 2 minutos, resúmenes breves y libertad para advertir errores.</div>
+<div class="paso"><b>Ahogamiento</b><br>Seguridad primero. Personal entrenado: 5 ventilaciones antes de comprimir, luego 30:2. Secar pecho para DEA. Sospechar cuello en clavados.</div>
+<div class="paso"><b>Electrocución y rayo</b><br>Desconectar la fuente antes de tocar. Luego algoritmo estándar. En rayo con varias víctimas, priorizar a quienes están en paro.</div>
+<div class="paso"><b>Trauma</b><br>Hemorragia masiva primero: presión directa, torniquete en extremidad si no cede. Tracción mandibular si se sospecha cuello. Traslado urgente.</div>
+<div class="paso"><b>Anafilaxia y opioides</b><br>Anafilaxia: activar emergencias y adrenalina en muslo si hay autoinyector. Opioides: naloxona si hay, sin reemplazar la RCP; con pulso, ventilar 10 a 12 por minuto.</div>
+<div class="paso"><b>Hipotermia</b><br>Revisar pulso y respiración 30 a 45 segundos. Máximo 3 descargas si persiste fibrilación hasta recalentar. Nadie está muerto hasta estar caliente y muerto.</div>
+<div class="nota">Ética: no iniciar solo ante muerte irreversible u orden válida de no reanimar. Ante duda, iniciar.</div>`},
+{titulo:"Pacientes especiales, calidad y sistema",resumen:"Dispositivos, embarazo, obesidad, métricas y respuesta rápida",html:`
+<span class="etiqueta">MÓDULO 4</span><h1 style="font-size:30px">Pacientes especiales, calidad y sistema</h1>
+<div class="paso"><b>Dispositivos implantados</b><br>Marcapasos o desfibrilador implantable: electrodos del DEA a mínimo 8 cm, nunca encima. Asistencia ventricular: RCP estándar, no desconectar el controlador. Traqueostomía: ventilar por la cánula o estoma.</div>
+<div class="paso"><b>Embarazo y obesidad</b><br>Desde 20 semanas: desplazar útero a la izquierda o cuña en cadera derecha. RCP y DEA estándar. Obesidad: 5 a 6 cm, rotación estricta, ventilación entre dos sellando con ambas manos.</div>
+<div class="paso"><b>Infecciones</b><br>Personal de salud con respirador y protección ocular. Lego sin protección: solo compresiones. Bolsa con filtro antiviral. El DEA no genera aerosoles.</div>
+<div class="paso"><b>Calidad</b><br>Fracción de tiempo comprimiendo mayor de 80%, profundidad 5 a 6 cm, ritmo 100 a 120, descompresión completa y pausa alrededor de la descarga menor a 10 segundos.</div>
+<div class="paso"><b>Sistema</b><br>Respuesta rápida intrahospitalaria con alerta temprana, DEA de acceso público mantenido y señalizado, revisión posterior al evento y simulacros periódicos.</div>`},
+{titulo:"Múltiples víctimas, entornos remotos y legal",resumen:"Triaje START, RCP prolongada, documentación y donación",html:`
+<span class="etiqueta">MÓDULO 5</span><h1 style="font-size:30px">Múltiples víctimas, entornos remotos y marco legal</h1>
+<div class="paso"><b>Triaje START</b><br>Verde: deambula. Rojo: respiración mayor de 30 o menor de 10, relleno capilar mayor de 2 segundos o no obedece órdenes. Amarillo: respira 10 a 30, buena perfusión y obedece. Negro: no respira tras abrir vía aérea. Menos de 30 segundos por víctima.</div>
+<div class="paso"><b>RCP en múltiples víctimas</b><br>No se inicia en clasificados negros para concentrar recursos en vidas salvables. El DEA se prioriza en paros presenciados desfibrilables.</div>
+<div class="paso"><b>Entornos remotos</b><br>Superficie firme y plana si es posible; en pendiente, reanimador en la parte alta. RCP en prono solo como último recurso. Rotación sostenida y pausas mínimas en RCP prolongada.</div>
+<div class="paso"><b>Marco legal</b><br>Deber de actuar según capacitación y medios. Orden de no reanimar clara y verificable se respeta; ante duda, iniciar. Documentar horas, maniobras, descargas, llegada de emergencias y resultado.</div>
+<div class="paso"><b>Donación y cadena extendida</b><br>Una RCP de calidad preserva órganos. Comunicación clara con el centro coordinador y traspaso estructurado al equipo avanzado.</div>`}
+];
+let actual=0;
 function mostrar(id){
   ['login','registro','app','curso','leccion','olvido'].forEach(x=>document.getElementById(x).style.display='none');
   document.getElementById(id).style.display='block';
@@ -241,20 +232,28 @@ function entrar(nombre){
   mostrar('app');
 }
 function salir(){localStorage.removeItem('sesion');mostrar('login');}
-function actualizarProgreso(){
-  const hecho=localStorage.getItem('modulo1')==='ok';
-  const pct=hecho?14:0;
+function pintarModulos(){
+  listaModulos.innerHTML=modulos.map((m,i)=>{
+    const hecho=localStorage.getItem('bls'+(i+1))==='ok';
+    return '<div class="modulo" onclick="abrirModulo('+i+')"><div class="numero">'+(hecho?'✓':i+1)+'</div><div><b>'+m.titulo+'</b><br><small>'+m.resumen+'</small></div></div>';
+  }).join('');
+  const hechos=modulos.filter((m,i)=>localStorage.getItem('bls'+(i+1))==='ok').length;
+  const pct=hechos*20;
   textoProgreso.textContent='TU PROGRESO · '+pct+'%';
   barraProgreso.style.width=pct+'%';
-  num1.textContent=hecho?'✓':'1';
 }
-function completar1(){
-  localStorage.setItem('modulo1','ok');
-  actualizarProgreso();
-  alert('¡Módulo 1 completado!');
+function abrirModulo(i){
+  actual=i;
+  contenidoLeccion.innerHTML=modulos[i].html;
+  mostrar('leccion');
+}
+function completar(){
+  localStorage.setItem('bls'+(actual+1),'ok');
+  pintarModulos();
+  alert('¡Módulo '+(actual+1)+' completado!');
   mostrar('curso');
 }
-actualizarProgreso();
+pintarModulos();
 const sesion=localStorage.getItem('sesion');
 if(sesion) entrar(sesion);
 </script>
