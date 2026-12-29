@@ -1,199 +1,257 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Curso Profesional BLS</title>
+<title>CH GROUP Academia Digital</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#17202a}
-header{background:#0b3c5d;color:#fff;padding:26px 20px}main{max-width:980px;margin:auto;padding:18px}
-.card{background:#fff;border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 2px 10px #0002}
-.module{border-left:6px solid #0b7fab}.locked{opacity:.55;border-left-color:#999}
-.badge{background:#e8f4f8;padding:5px 10px;border-radius:20px;font-size:13px;font-weight:bold}
-li,p{line-height:1.6}.question{background:#f8fafc;padding:14px;border-radius:10px;margin:11px 0}
-label{display:block;margin:7px 0;font-weight:bold}input{width:100%;padding:13px;border:2px solid #d5dde3;border-radius:10px;font-size:16px}
-button{background:#0b7fab;color:#fff;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;cursor:pointer}
-.result{font-weight:bold;margin-top:14px;line-height:1.6}
-.correct{background:#e7f7ec!important;border:2px solid #1e9e57}.wrong{background:#fdecec!important;border:2px solid #d64545}
-.feedback{font-weight:bold;margin-top:9px}.correct .feedback{color:#137a43}.wrong .feedback{color:#b42318}
-#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0b3c5d,#0b7fab);padding:20px}
-.loginCard{background:#fff;width:min(440px,100%);border-radius:18px;padding:34px 28px;box-shadow:0 18px 45px #0005}
-.logo{width:72px;height:72px;margin:0 auto 16px;border-radius:50%;background:#e8f4f8;color:#0b3c5d;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:bold}
-.error{display:none;background:#fdecec;color:#b42318;border:1px solid #f3b3b3;padding:12px;border-radius:10px;margin-top:16px;font-weight:bold;line-height:1.45}
-@media print{body{background:#fff}header{background:#fff;color:#000;border-bottom:2px solid #000}
-button,#loginScreen,#certConfig,#adminPanel{display:none!important}.card{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
-.locked{display:none}main{max-width:100%}
-body.print-cert header,body.print-cert main>section:not(#certificate),body.print-cert #modules{display:none!important}
-body.print-cert #certificate{display:block!important;border:4px double #000}}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#040918;color:#fff}
+button{cursor:pointer;border:0;border-radius:12px;padding:14px 18px;font-weight:bold;background:#e50914;color:#fff}
+input{width:100%;padding:15px;border-radius:10px;border:1px solid #d9dee8;font-size:16px;margin:6px 0 12px}
+label{font-weight:bold;font-size:14px}.muted{color:#aeb8cc;line-height:1.55}.red{color:#ff2633}
+.logo{font-size:46px;font-weight:900;line-height:.85;letter-spacing:-3px}.logo small{display:block;font-size:15px;letter-spacing:3px;margin-top:7px}
+.logo span{color:#ff2633;font-size:12px;letter-spacing:4px}
+#loginScreen{min-height:100vh;padding:34px 22px;background:radial-gradient(circle at 85% 15%,#5b0710 0,transparent 34%),radial-gradient(circle at 10% 90%,#3d050b 0,transparent 35%),linear-gradient(160deg,#07122e,#02040d 70%)}
+.loginBox{max-width:460px;margin:auto;text-align:center}.loginBox form{text-align:left;margin-top:24px}
+.loginBox h1{font-size:38px;margin:30px 0 6px}.wide{width:100%;font-size:17px}.ghost{width:100%;background:transparent;border:1px solid #ff2633;margin-top:14px}
+.error{display:none;background:#3a0710;border:1px solid #ff2633;color:#ffd7da;padding:13px;border-radius:12px;margin-top:16px;font-weight:bold;line-height:1.45}
+.pulse{color:#ff2633;font-size:28px;letter-spacing:2px;margin:24px 0 8px}
+header{position:sticky;top:0;z-index:5;background:#050b1fee;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1c2947}
+header .logo{font-size:30px}main{max-width:980px;margin:auto;padding:18px 16px 96px}
+.hero{border-radius:22px;padding:28px 22px;background:radial-gradient(circle at 88% 20%,#8f0d18 0,transparent 38%),linear-gradient(135deg,#0a1736,#16040a);border:1px solid #26365e;overflow:hidden}
+.hero h1{font-size:58px;margin:12px 0 2px}.tag{display:inline-block;background:#e50914;padding:6px 10px;border-radius:7px;font-size:12px;font-weight:900;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.topic{background:#101a33;border:1px solid #26365e;border-radius:16px;padding:18px 12px;text-align:center;min-height:132px}
+.topic.active{border-color:#ff2633;background:#160a1d}.topic .ico{font-size:34px}.soon{font-size:10px;background:#26365e;padding:4px 6px;border-radius:20px}
+.card{background:#0a1329;border:1px solid #22345c;border-radius:20px;padding:22px;margin:16px 0}
+.unit{display:flex;gap:14px;align-items:center;background:#0d1833;border:1px solid #22345c;border-radius:16px;padding:16px;margin:11px 0}
+.unit.locked{opacity:.5}.num{width:48px;height:48px;border-radius:50%;background:#e50914;display:flex;align-items:center;justify-content:center;font-weight:900;flex:0 0 auto}
+.question{background:#fff;color:#111827;border-radius:16px;padding:17px;margin:13px 0}.question label{display:block;font-weight:normal;padding:9px;border:1px solid #e5e7eb;border-radius:10px;margin:8px 0}
+.question input{width:auto;margin:0 8px 0 0}.correct{border:3px solid #16a34a!important;background:#ecfdf5!important}
+.wrong{border:3px solid #dc2626!important;background:#fef2f2!important}.feedback{font-weight:bold;margin-top:10px}
+.progress{height:12px;background:#1e2b4a;border-radius:20px;overflow:hidden}.progress div{height:100%;background:#e50914;width:0}
+.bottom{position:fixed;left:0;right:0;bottom:0;background:#050b1ff2;border-top:1px solid #22345c;display:flex;justify-content:space-around;padding:10px;z-index:6}
+.bottom button{background:transparent;color:#cbd5e1;padding:7px}.bottom button.on{color:#ff2633}
+.cert{background:#fff;color:#111827;border-radius:18px;padding:34px 22px;text-align:center;border:5px double #111827}
+.lock{font-size:54px}.price{font-size:34px;font-weight:900}
+@media(max-width:640px){.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:46px}}
+@media print{.bottom,header,button,#loginScreen{display:none!important}body{background:#fff}main{padding:0}.card{border:0}}
 </style></head><body>
 
-<section id="loginScreen"><div class="loginCard">
-<div class="logo">+</div>
-<h1 style="text-align:center;color:#0b3c5d;margin:0">Curso Profesional BLS</h1>
-<p style="text-align:center;color:#5b6b76">Registro e ingreso a la app.<br>Tu nombre y cédula saldrán en el certificado.</p>
-<form id="registerForm">
-<label>Nombre completo</label><input id="regName" placeholder="Ej. Carlos García" required>
-<label>Número de cédula</label><input id="regCedula" inputmode="numeric" placeholder="Ej. 1234567890" required>
-<label>Correo electrónico</label><input id="regEmail" type="email" placeholder="Ej. carlos@correo.com" required>
+<section id="loginScreen"><div class="loginBox">
+<div class="logo">CH<small>CH GROUP</small><span>ACADEMIA DIGITAL</span></div>
+<h1>Bienvenido</h1><p class="muted">Inicia sesión para continuar<br>con tu capacitación</p>
+
+<form id="loginForm">
+<label>Correo electrónico</label><input id="loginEmail" type="email" placeholder="👤 Usuario / correo" required>
+<label>Contraseña</label><input id="loginPassword" type="password" placeholder="🔒 Contraseña" required>
+<p style="text-align:right"><a href="#" class="red" onclick="showRecover();return false">¿Olvidaste tu contraseña?</a></p>
+<button class="wide" type="submit">Ingresar&nbsp;&nbsp;›</button>
+<p style="text-align:center" class="muted">¿No tienes una cuenta?</p>
+<button class="ghost" type="button" onclick="showRegister()">＋ Crear cuenta gratis</button></form>
+
+<form id="registerForm" style="display:none">
+<label>Nombre completo</label><input id="regName" placeholder="Nombre y apellido" required>
+<label>Número de cédula</label><input id="regCedula" inputmode="numeric" placeholder="Cédula" required>
+<label>Correo electrónico</label><input id="regEmail" type="email" placeholder="Correo" required>
 <label>Contraseña</label><input id="regPassword" type="password" placeholder="Mínimo 8 caracteres" required>
 <label>Confirmar contraseña</label><input id="regPassword2" type="password" placeholder="Repite tu contraseña" required>
-<button style="width:100%;margin-top:22px;padding:14px" type="submit">Registrarme e ingresar</button></form>
-<form id="loginForm" style="display:none">
-<label>Correo electrónico</label><input id="loginEmail" type="email" placeholder="Tu correo registrado" required>
-<label>Contraseña</label><input id="loginPassword" type="password" placeholder="Tu contraseña" required>
-<button style="width:100%;margin-top:22px;padding:14px" type="submit">Ingresar</button>
-<p style="text-align:center"><a href="#" onclick="showRecover();return false">¿Olvidaste tu contraseña?</a></p></form>
+<button class="wide" type="submit">Crear cuenta gratis&nbsp;&nbsp;›</button>
+<button class="ghost" type="button" onclick="showLogin()">Ya tengo cuenta</button></form>
+
 <form id="recoverForm" style="display:none">
 <label>Correo registrado</label><input id="recoverEmail" type="email" placeholder="Tu correo">
-<button style="width:100%;margin-top:18px;padding:14px" type="button" onclick="sendRecoveryCode()">Enviar código al correo</button>
-<label>Código de 6 dígitos</label><input id="recoverCode" inputmode="numeric" placeholder="Código recibido">
+<button class="wide" type="button" onclick="sendRecoveryCode()">Enviar código al correo</button>
+<label style="display:block;margin-top:16px">Código de 6 dígitos</label><input id="recoverCode" inputmode="numeric" placeholder="Código recibido">
 <label>Nueva contraseña</label><input id="newPassword" type="password" placeholder="Mínimo 8 caracteres">
-<button style="width:100%;margin-top:18px;padding:14px" type="button" onclick="resetPassword()">Cambiar contraseña</button></form>
+<button class="wide" type="button" onclick="resetPassword()">Cambiar contraseña</button>
+<button class="ghost" type="button" onclick="showLogin()">Volver a ingresar</button></form>
+
 <div class="error" id="loginError"></div>
-<p style="text-align:center;margin-top:18px">
-<a href="#" onclick="showLogin();return false">Ya tengo cuenta</a> ·
-<a href="#" onclick="showRegister();return false">Crear cuenta</a></p>
-<p style="text-align:center;color:#7a8791;font-size:13px">Se aprueba cada módulo con 80%.</p>
+<div class="pulse">⌁⌁♥⌁⌁</div>
+<p>🎓 Aprende gratis,<br><span class="red"><b>certifícate</b></span> cuando tú quieras.</p>
+<p class="muted">CH GROUP&nbsp; | &nbsp;Academia Digital</p>
 </div></section>
 
 <div id="app" style="display:none">
-<header><h1>Curso de Soporte Vital Básico</h1><p id="welcome"></p>
-<button onclick="window.print()" style="background:#fff;color:#0b3c5d">Imprimir / Guardar en PDF</button>
-<button onclick="logout()" style="background:#fff;color:#b42318;margin-left:8px">Salir</button></header>
+<header><div class="logo">CH<small>CH GROUP</small><span>ACADEMIA DIGITAL</span></div>
+<div style="text-align:right">🔔&nbsp; <span id="avatar" style="border:1px solid #fff;border-radius:50%;padding:8px 11px">U</span>
+<div id="hello" style="margin-top:8px;font-weight:bold">Hola, Usuario</div>
+<small class="muted">¿Qué quieres aprender hoy?</small></div></header>
+
 <main>
-<section class="card" id="adminPanel" style="display:none">
-<h2>Panel de administrador</h2>
-<p>Estudiantes registrados. Como admin puedes restablecer contraseñas, no verlas.</p>
-<div id="adminUsers"></div></section>
-<section class="card"><h2>Introducción</h2>
-<p>El paro cardiorrespiratorio es una emergencia tiempo dependiente. Cada minuto sin reanimación reduce la supervivencia con recuperación neurológica. El soporte vital básico permite reconocer el paro, activar emergencias, comprimir con alta calidad, ventilar eficazmente y desfibrilar precozmente. Ningún módulo se desbloquea hasta aprobar el anterior con mínimo 80%, equivalente a 16 de 20.</p>
-<h2>Objetivo general</h2>
-<p>Formar reanimadores competentes en adulto, niño y lactante, capaces de reconocer el paro, activar la respuesta, ejecutar RCP de alta calidad, operar el DEA, resolver obstrucción y situaciones especiales, y trabajar en equipo hasta el soporte vital avanzado.</p>
-<h2>Objetivos específicos</h2><ul>
-<li>Reconocer inconsciencia, gasping y ausencia de pulso en máximo 10 segundos.</li>
-<li>Activar emergencias con órdenes dirigidas y búsqueda paralela del DEA.</li>
-<li>Comprimir y ventilar dentro de parámetros de alta calidad.</li>
-<li>Operar el DEA con seguridad en todas las poblaciones.</li>
-<li>Resolver obstrucción leve y grave según edad y consciencia.</li>
-<li>Adaptar la reanimación en ahogamiento, opioides, hipotermia, embarazo, trauma y electrocución.</li>
-<li>Liderar equipos, cuidar el posparo, aplicar START y enseñar como instructor.</li></ul></section>
-<section class="card" id="certificate" style="display:none;text-align:center;border:4px double #0b3c5d;padding:42px 26px">
-<div style="width:76px;height:76px;margin:0 auto 12px;border-radius:50%;background:#e8f4f8;color:#0b3c5d;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:bold">+</div>
-<p id="certInstitution" style="letter-spacing:2px;font-weight:bold;color:#0b3c5d;margin:0">INSTITUCIÓN DE FORMACIÓN EN SALUD</p>
-<p style="margin:5px 0;color:#5b6b76">Programa de Educación Continuada</p>
-<p style="letter-spacing:3px;font-weight:bold;color:#0b7fab;margin-top:24px">CERTIFICADO DE APROBACIÓN</p>
-<h2 style="font-size:34px;margin:10px 0">Curso de Soporte Vital Básico</h2>
-<p style="margin:0">Basic Life Support · BLS</p>
-<p style="margin-top:24px">Se certifica que</p>
-<h3 id="certName" style="font-size:30px;color:#0b3c5d;margin:10px 0"></h3>
-<p style="margin:4px 0">Identificado(a) con C.C. <strong id="certCedula"></strong></p>
-<p style="max-width:720px;margin:20px auto;line-height:1.7">aprobó satisfactoriamente los 8 módulos del curso, incluyendo introducción y objetivos, BLS en el adulto, BLS pediátrico y del lactante, vía aérea y obstrucción, DEA y dinámica de equipo, situaciones especiales, cuidados posparo, triage START y evaluación final integradora, con una calificación de <strong id="certScore"></strong>, equivalente al <strong id="certPercent"></strong>, superando el mínimo requerido del 80%.</p>
-<p>Intensidad: <strong id="certHours">8 horas</strong> · Modalidad: <strong id="certMode">Presencial / Virtual</strong></p>
-<p><span id="certCity">Candelaria, Valle del Cauca</span>, <strong id="certDate"></strong></p>
-<p style="color:#5b6b76">Folio de verificación: <strong id="certFolio"></strong></p>
-<div style="display:flex;justify-content:space-around;gap:24px;margin-top:48px;flex-wrap:wrap">
-<div><div id="certInstructor" style="font-weight:bold;min-height:22px"></div>
-<div style="border-top:2px solid #333;padding-top:8px;min-width:230px">Instructor del curso</div></div>
-<div><div id="certDirector" style="font-weight:bold;min-height:22px"></div>
-<div style="border-top:2px solid #333;padding-top:8px;min-width:230px">Director / Coordinador académico</div></div></div>
-<div id="certConfig" style="text-align:left;background:#f8fafc;border-radius:12px;padding:18px;margin-top:34px">
-<h3 style="margin-top:0">Datos del certificado</h3>
-<label>Nombre de la institución</label><input id="cfgInstitution" placeholder="Ej. Instituto de Formación en Salud">
-<label>Nombre del instructor</label><input id="cfgInstructor" placeholder="Ej. Carlos García">
-<label>Director o coordinador</label><input id="cfgDirector" placeholder="Nombre completo">
-<label>Ciudad</label><input id="cfgCity" placeholder="Ej. Candelaria, Valle del Cauca">
-<label>Intensidad horaria</label><input id="cfgHours" placeholder="Ej. 8 horas">
-<label>Modalidad</label><input id="cfgMode" placeholder="Ej. Presencial">
-<button onclick="saveCertConfig()" style="margin-top:16px">Guardar datos del certificado</button></div>
-<button onclick="printCertificate()" style="margin-top:24px">Imprimir certificado</button>
+<section id="viewHome">
+<input placeholder="🔍 Buscar temas..." style="border-radius:14px">
+<div class="hero"><span class="tag">DISPONIBLE AHORA</span>
+<h1>RCP</h1><h2 style="margin:0">Reanimación Cardiopulmonar</h2>
+<p class="muted">Soporte Vital Básico · BLS · 40 horas · Certificado al finalizar</p>
+<div style="font-size:72px;text-align:right">🫀</div>
+<button onclick="showView('Course')">Comenzar capacitación&nbsp;&nbsp;›</button></div>
+
+<h2>TEMAS DE CAPACITACIÓN <span class="red" style="float:right;font-size:14px">Ver todos</span></h2>
+<div class="grid">
+<div class="topic active" onclick="showView('Course')"><div class="ico">♥</div><b>RCP</b><p class="muted">Disponible</p><span class="red"><b>Ingresar ›</b></span></div>
+<div class="topic"><span class="soon">PRÓXIMAMENTE</span><div class="ico">🔒</div><b>PRIMEROS AUXILIOS</b></div>
+<div class="topic"><span class="soon">PRÓXIMAMENTE</span><div class="ico">🔒</div><b>HEMORRAGIAS</b></div>
+<div class="topic"><span class="soon">PRÓXIMAMENTE</span><div class="ico">🫁</div><b>VÍA AÉREA</b><p class="muted">Manejo de vía aérea</p></div>
+<div class="topic"><span class="soon">PRÓXIMAMENTE</span><div class="ico">🚗</div><b>RESCATE VEHICULAR</b></div>
+<div class="topic"><span class="soon">PRÓXIMAMENTE</span><div class="ico">☣️</div><b>MATERIALES PELIGROSOS</b></div>
+</div></section>
+
+<section id="viewCourse" style="display:none">
+<div class="hero"><span class="tag">GRATIS</span> <span class="tag" style="background:#26365e">Disponible ahora</span>
+<h1>RCP</h1><h2 style="margin:0">Reanimación Cardiopulmonar</h2>
+<p class="muted">Para bomberos y paramédicos</p>
+<p><b>40</b> Horas&nbsp;&nbsp; <b>8</b> Módulos&nbsp;&nbsp; 🎓 Certificado al finalizar</p></div>
+<div class="card"><b>Tu progreso</b><span id="progressText" style="float:right" class="red"><b>0% completado</b></span>
+<p class="muted" id="progressSub">Continúa donde lo dejaste</p>
+<div class="progress"><div id="progressBar"></div></div>
+<button class="wide" style="margin-top:16px" onclick="openModule(Math.min(unlocked,7))">Continuar capacitación</button></div>
+<h2>Unidades del curso</h2><div id="units"></div>
+<div class="card"><h3>❝ Notas del instructor</h3>
+<p class="muted">Recuerda: en RCP la calidad de las compresiones marca la diferencia. Mantén el ritmo de 100 a 120 por minuto.</p>
+<p><b>Instructor Carlos H.</b><br><span class="muted">CH GROUP | Paramédico</span></p></div>
 </section>
-<div id="modules"></div></main></div>
+
+<section id="viewLesson" style="display:none"><div id="lesson"></div></section>
+
+<section id="viewProgress" style="display:none">
+<h2>Mi progreso</h2><div class="card"><div id="progressInfo"></div></div>
+<div id="certificateBox"></div></section>
+
+<section id="viewProfile" style="display:none">
+<h2>Mi perfil</h2><div class="card" id="profileInfo"></div>
+<div class="card" id="adminPanel" style="display:none">
+<span class="tag">ADMIN</span><h2>Panel del Administrador</h2>
+<p class="muted">Gestiona tu plataforma de capacitación</p>
+<h3>Agregar nuevo tema</h3>
+<input id="newTopic" placeholder="Nombre del tema">
+<input id="newCategory" placeholder="Categoría">
+<button class="wide" onclick="alert('Tema guardado como próximamente.')">＋ Crear tema</button>
+<h3>Publicar u ocultar temas</h3>
+<p>♥ RCP <span style="float:right;color:#22c55e"><b>Activo ●</b></span></p>
+<p>✚ Primeros Auxilios <span style="float:right;color:#22c55e"><b>Activo ●</b></span></p>
+<p>⚠ Triage <span style="float:right" class="muted">Próximamente ○</span></p>
+<p>🩸 Control de Hemorragias <span style="float:right" class="muted">Próximamente ○</span></p>
+<h3>Precio del certificado</h3>
+<input id="certPrice" inputmode="numeric" placeholder="Ej. 49900">
+<button onclick="savePrice()">Cambiar precio</button>
+<h3>Alumnos y contraseñas</h3><div id="adminUsers"></div>
+<div class="grid" style="grid-template-columns:1fr 1fr;margin-top:18px">
+<div class="topic"><div class="ico" id="statUsers">0</div><b>Alumnos activos</b></div>
+<div class="topic"><div class="ico" id="statPrice">$49.900</div><b>Precio certificado</b></div></div>
+</div>
+<button class="wide" onclick="logout()">Cerrar sesión</button></section>
+</main>
+
+<nav class="bottom">
+<button id="navHome" class="on" onclick="showView('Home')">⌂<br>Inicio</button>
+<button id="navCourse" onclick="showView('Course')">▤<br>Cursos</button>
+<button id="navProgress" onclick="showView('Progress')">📈<br>Mi progreso</button>
+<button id="navProfile" onclick="showView('Profile')">👤<br>Perfil</button>
+</nav></div>
 
 <script>
-// ===== CAMBIA AQUÍ TU CORREO Y CLAVE DE ADMINISTRADOR =====
+// ===== CAMBIA AQUÍ TU ADMIN =====
 const ADMIN_EMAIL="admin@bls.com";
 const ADMIN_PASSWORD="Admin2026";
-// ===== EMAILJS PARA ENVIAR CÓDIGO REAL AL CORREO =====
-const EMAILJS_SERVICE="";
-const EMAILJS_TEMPLATE="";
-const EMAILJS_PUBLIC_KEY="";
+const EMAILJS_SERVICE="",EMAILJS_TEMPLATE="",EMAILJS_PUBLIC_KEY="";
 
 const M=[
-{t:"Módulo 1: BLS en el adulto",c:["Seguridad 360 grados antes del contacto. Si no es segura, no ingresar.","Respuesta, activación con órdenes dirigidas y DEA en paralelo.","Respiración y pulso máximo 10 segundos. Gasping es paro. Ante duda, comprimir.","Compresiones 100 a 120 por minuto, 5 a 6 cm, expansión completa, pausas menores de 10 segundos.","Ventilación 1 segundo, solo elevar pecho, 30 a 2. Sin barrera o entrenamiento, solo compresiones.","DEA: encender, electrodos, nadie toca en análisis, verificar alejamiento y comprimir 2 minutos tras descarga.","Posición lateral si respira normal e inconsciente sin trauma, con vigilancia continua."],tips:["Frase ancla: reconocer, activar, comprimir, desfibrilar.","Cronometrar hasta la primera compresión.","Corregir buscar pulso tras la descarga."]},
-{t:"Módulo 2: BLS pediátrico y lactante",c:["Lactante menor de 1 año, niño hasta pubertad, adulto desde pubertad.","Paro pediátrico predominantemente hipóxico: ventilar importa tanto como comprimir.","Pulso niño carotídeo o femoral, lactante braquial, máximo 10 segundos.","Pulso menor de 60 con mala perfusión: comprimir.","Niño 5 cm, lactante 4 cm, un tercio del tórax, ritmo 100 a 120.","30 a 2 con un reanimador, 15 a 2 con dos en niño y lactante.","DEA pediátrico si hay, si no adulto sin retrasar. Anteroposterior si se tocan."],tips:["Frase ancla: adulto corazón, niño oxígeno.","Caso trampa: pulso 50 con mala perfusión se comprime.","Mostrar distensión gástrica por exceso de volumen."]},
-{t:"Módulo 3: Vía aérea y obstrucción",c:["La lengua obstruye en inconsciencia. Frente mentón o tracción mandibular según trauma.","Ventilar 1 segundo con volumen mínimo que eleve el pecho.","Bolsa mascarilla entre dos: uno sella con ambas manos, otro comprime la bolsa.","Cánula oral sin reflejo nauseoso. Nasal contraindicada en fractura de base de cráneo.","Aspirar máximo 10 segundos en adulto y ventilar entre aspiraciones.","Obstrucción leve: animar a toser y vigilar.","Grave adulto y niño: 5 golpes espalda y 5 abdominales. Embarazo: torácicas.","Lactante: 5 golpes espalda y 5 torácicas, nunca abdominales.","Si pierde consciencia: RCP y buscar solo objeto visible. Nunca barrido a ciegas."],tips:["Frase ancla: abrir, sellar, ventilar.","Reprobar intervenir contra tos eficaz.","Practicar transición a inconsciente."]},
-{t:"Módulo 4: DEA, ritmos y equipo",c:["Desfibrilables: fibrilación ventricular y taquicardia ventricular sin pulso.","No desfibrilables: asistolia y actividad eléctrica sin pulso.","La descarga detiene el caos eléctrico, no arranca asistolia ni sustituye compresiones.","Anunciar análisis y descarga, verificar alejamiento visualmente.","Resolver vello, humedad, parche, marcapasos y electrodos que se tocan sin detener RCP.","Roles: compresor, vía aérea, DEA y tiempos, líder sin función manual.","Comunicación cerrada, rotación cada 2 minutos y fracción mayor de 80 por ciento."],tips:["Frase ancla: el DEA reinicia ritmos, no arranca corazones.","Cronometrar pausas reales.","Líder sin tocar el maniquí."]},
-{t:"Módulo 5: Situaciones especiales",c:["Ahogamiento: paro hipóxico, priorizar oxigenación y ventilación entrenada.","Opioides con pulso y mala respiración: ventilar y naloxona si hay. Sin pulso: RCP y DEA.","Hipotermia: valorar pulso 30 a 45 segundos, abrigar y no suspender compresiones por frío.","Embarazo desde 20 semanas: desplazar útero a la izquierda, DEA igual.","Trauma: controlar hemorragia grave sin retrasar RCP ni ventilación.","Electrocución: cortar la fuente antes de tocar.","Buscar causas reversibles y traslado precoz."],tips:["Enseñar como modificación del algoritmo.","Caso opioides con pulso.","Practicar desplazamiento uterino."]},
-{t:"Módulo 6: Posparo y traslado",c:["Retorno de circulación: pulso, respiración normal, movimiento o tos.","Detener compresiones, mantener vía aérea, no retirar electrodos y vigilar continuo.","Respira normal e inconsciente sin trauma: posición lateral vigilada.","Respira mal con pulso: ventilar controlado, evitar hiperventilación.","Registrar tiempos, ritmos, descargas e intervenciones.","Entrega estructurada en menos de 60 segundos.","Si recurre el paro: RCP inmediata."],tips:["Simular retorno y nuevo paro.","Evaluar que no retiren electrodos.","Practicar entrega cronometrada."]},
-{t:"Módulo 7: Triage START",c:["Priorizar salvar al mayor número posible, no orden de llegada.","Seguridad, comando, recursos y zonas.","Quien camina: verde inicial con reevaluación.","Valorar respiración, perfusión y estado mental.","Rojo inmediato, amarillo diferido, verde leve, negro sin respiración tras abrir vía aérea en múltiples víctimas.","Reevaluar continuamente."],tips:["Frase ancla: clasificar primero, tratar después.","Corregir quedarse con la primera víctima.","Reevaluar verdes."]},
-{t:"Módulo 8: Evaluación final",c:["Teoría integradora de todos los módulos por escenarios.","Estaciones: adulto, pediátrica, vía aérea, equipo y situación especial.","Aprobación: mínimo 80 por ciento y ninguna falta crítica.","Faltas críticas: no comprimir, descargar sin verificar, entrar a escena insegura.","Retroalimentación con tiempos, pausas, ritmo y decisiones.","Repetir solo la estación fallada tras repaso dirigido."],tips:["Rúbrica visible antes de evaluar.","Separar faltas críticas de errores menores.","Registrar datos, no opiniones."]}
+{t:"Introducción y BLS en el adulto",c:["Seguridad 360 grados antes del contacto. Si no es segura, no ingresar.","Respuesta, activación con órdenes dirigidas y DEA en paralelo.","Respiración y pulso máximo 10 segundos. Gasping es paro. Ante duda, comprimir.","Compresiones 100 a 120 por minuto, 5 a 6 cm, expansión completa, pausas menores de 10 segundos.","Ventilación 1 segundo, solo elevar pecho, 30 a 2.","DEA: encender, electrodos, nadie toca en análisis y comprimir 2 minutos tras descarga.","Posición lateral si respira normal e inconsciente sin trauma, con vigilancia."],tip:"Reconocer, activar, comprimir, desfibrilar."},
+{t:"BLS pediátrico y lactante",c:["Lactante menor de 1 año, niño hasta pubertad.","Paro pediátrico predominantemente hipóxico: ventilar importa.","Pulso niño carotídeo o femoral, lactante braquial, máximo 10 segundos.","Pulso menor de 60 con mala perfusión: comprimir.","Niño 5 cm, lactante 4 cm, ritmo 100 a 120.","30 a 2 con un reanimador, 15 a 2 con dos.","DEA pediátrico si hay, si no adulto sin retrasar."],tip:"Adulto corazón, niño oxígeno."},
+{t:"Vía aérea y obstrucción",c:["La lengua obstruye en inconsciencia.","Ventilar 1 segundo con volumen mínimo que eleve el pecho.","Bolsa mascarilla entre dos: uno sella, otro comprime.","Cánula oral sin reflejo nauseoso.","Obstrucción leve: animar a toser y vigilar.","Grave: 5 golpes espalda y 5 abdominales. Lactante nunca abdominales.","Si pierde consciencia: RCP, solo objeto visible, nunca barrido a ciegas."],tip:"Abrir, sellar, ventilar."},
+{t:"DEA, ritmos y equipo",c:["Desfibrilables: FV y TV sin pulso.","No desfibrilables: asistolia y AESP.","Tras descarga comprimir 2 minutos sin buscar pulso.","Anunciar análisis y descarga, verificar alejamiento.","Roles definidos y líder sin función manual.","Comunicación cerrada y rotación cada 2 minutos."],tip:"El DEA reinicia ritmos, no arranca corazones."},
+{t:"Situaciones especiales",c:["Ahogamiento: priorizar oxigenación.","Opioides con pulso: ventilar y naloxona si hay. Sin pulso: RCP.","Hipotermia: pulso 30 a 45 segundos y abrigar.","Embarazo: desplazar útero a la izquierda, DEA igual.","Trauma: controlar hemorragia sin retrasar RCP.","Electrocución: cortar la fuente antes de tocar."],tip:"Modificar el algoritmo, no abandonarlo."},
+{t:"Posparo y traslado",c:["Retorno: pulso, respiración normal, movimiento o tos.","No retirar electrodos y vigilar continuo.","Respira mal con pulso: ventilar controlado.","Registrar tiempos, ritmos y descargas.","Entrega en menos de 60 segundos.","Si recurre el paro: RCP inmediata."],tip:"Vigilar como si fuera a recaer."},
+{t:"Triage START",c:["Salvar al mayor número posible.","Quien camina: verde inicial.","Valorar respiración, perfusión y estado mental.","Rojo inmediato, amarillo diferido, verde leve.","Reevaluar continuamente."],tip:"Clasificar primero, tratar después."},
+{t:"Evaluación final",c:["Teoría integradora de todos los módulos.","Aprobación con mínimo 80%.","Faltas críticas: no comprimir, descargar sin verificar, escena insegura.","Retroalimentación con tiempos y decisiones."],tip:"Técnica, decisión y equipo."}
 ];
 const Q=[
-["Primera acción|Seguridad de la escena|Pulso|DEA|Compresiones","Gasping|Signo de paro|Respiración normal|Tos|Sueño","Pulso y respiración máximo|10 segundos|30 segundos|1 minuto|5 segundos","Duda de pulso|Comprimir|Esperar|Solo ventilar|Estetoscopio","Ritmo adulto|100 a 120|60 a 80|80 a 100|140 a 160","Profundidad adulto|5 a 6 cm|2 a 3|3 a 4|8 a 9","Relación adulto|30 a 2|15 a 2|5 a 1|30 a 5","Ventilación dura|1 segundo|3|5|10","Volumen ventilación|Mínimo que eleva pecho|Vaciar bolsa|Máximo|Igual lactante","Tras descarga|Comprimir 2 minutos|Buscar pulso|Apagar DEA|Esperar","DEA no descarga|Comprimir inmediato|Esperar|Retirar electrodos|Apagar","Parche bajo electrodo|Retirar y limpiar|Encima|No DEA|Un electrodo","Marcapasos electrodo a|Mínimo 8 cm|Encima|Abdomen|No se coloca","Víctima mojada|Secar pecho|Descargar igual|No DEA|Sobre ropa","Pausa máxima|Menos de 10 segundos|20|30|Sin límite","Rotación compresor|Cada 2 minutos|Cada 10|Nunca|Al agotarse","Respira normal inconsciente|Posición lateral vigilada|RCP|Sentarlo|Agua","Deja de respirar de lado|Boca arriba y RCP|Seguir lado|Agua|Esperar","Pedir ayuda|Señalar y asignar tarea|Gritar general|Salir|Esperar","Suspender RCP|Relevo capacitado|DEA no descarga|Llega familia|2 minutos"],
-["Lactante menor de|1 año|6 meses|2 años|8 años","8 años o 25 kg|Electrodos pediátricos|Definición niño|Profundidad|Relación","Paro pediátrico frecuente|Hipóxico|Infarto|Hipertensión|Arritmia siempre","Pulso lactante|Braquial|Carotídeo|Radial|Pedio","Pulso 50 mala perfusión|Comprimir|Observar|Esperar|Solo DEA","Profundidad niño|5 cm|3|7|2","Profundidad lactante|4 cm|6|2|8","Un reanimador niño|30 a 2|15 a 2|5 a 1|Solo ventilar","Dos reanimadores niño|15 a 2|30 a 2|30 a 5|3 a 1","Lactante dos reanimadores|Dos pulgares rodeando tórax|Palma|Dos dedos siempre|Talón","Punto lactante|Debajo línea pezones esternón|Ombligo|Lado izquierdo|Clavícula","Cabeza lactante|Neutra leve extensión|Hiperextensión|Flexión|Girada","Sin electrodos pediátricos|Usar adulto|No DEA|Esperar|Uno solo","Electrodos se tocan|Anteroposterior|Ambos espalda|Brazos|Abdomen","Exceso volumen lactante|Distensión gástrica|Mejor gasto|Mayor perfusión|Sin efecto","Solo niño ahogado sin teléfono|2 minutos RCP y llamar|Abandonar|Solo DEA|Esperar","Colapso súbito deportista|Causa cardiaca|Respiratoria lenta|Sueño|Hipoglucemia siempre","Pecho no se eleva|Reposicionar y sello|Más fuerza|Suspender|Comprimir abdomen","Llega segundo reanimador|Anunciar 15 a 2|Sin avisar|Detener|Retirar DEA","Error grave niño|Comprimir superficial por miedo|Contar|Rotar|Metrónomo"],
-["Obstrucción inconsciente frecuente|Lengua|Cuerpo extraño siempre|Edema|Broncoespasmo","Frente mentón no|Presionar tejidos blandos|Inclinar frente|Elevar mentón|Observar pecho","Tracción mandibular|Sospecha lesión cervical|Tos|DEA|Pulso fuerte","Ventilación|1 segundo|3|5|10","Volumen|Mínimo eleva pecho|Vaciar bolsa|Máximo|Igual todos","Bolsa mascarilla|Dos reanimadores sello ambas manos|Uno siempre|Sin sellar|Rápido fuerte","Cánula oral contraindicada|Reflejo nauseoso|Inconsciencia|Mascarilla|DEA","Cánula oral se mide|Comisura a ángulo mandibular|Nariz a oreja|Frente a mentón|Oreja a hombro","Cánula nasal contraindicada|Fractura base cráneo|Trismo|Reflejo nauseoso|Inconsciencia","Aspiración adulto|10 segundos|30|1 minuto|Sin límite","Obstrucción leve|Tos fuerte eficaz|Silencio|Cianosis|Inconsciencia","Obstrucción leve manejo|Animar toser vigilar|Abdominales|Golpes|Barrido","Grave adulto|5 espalda 5 abdominales|Solo ventilar|RCP de pie|Agua","Embarazo obstruida|Torácicas|Abdominales|Barrido|Nada","Lactante nunca|Abdominales|Golpes espalda|Torácicas|Objeto visible","Lactante golpes|Boca abajo cabeza baja|Boca arriba alta|Sentado|Por pies","Barrido a ciegas|Empuja objeto lesiona|Obligatorio|Sustituye golpes|Ayuda","Pierde consciencia obstruido|Descender RCP|De pie|Agua|Esperar","Antes ventilar obstrucción|Objeto visible|Aspirar minuto|Pulso 30|Retirar DEA","Tras abdominales|Evaluación médica|Nunca valorar|Comer|Correr"],
-["Fibrilación ventricular|Caótica sin gasto|Con pulso|Asistolia|Bradicardia","Desfibrilables|FV y TV sin pulso|Asistolia AESP|Solo asistolia|Bradicardia","Descarga busca|Detener caos eléctrico|Arrancar asistolia|Sustituir compresiones|Oxigenar","Preparando electrodos|Seguir comprimiendo|Detener|Buscar pulso|Solo ventilar","Tras descarga|Comprimir 2 minutos|Pulso 30|Retirar electrodos|Análisis inmediato","No recomienda descarga|Comprimir inmediato|Esperar|Apagar|Cambiar electrodos","Antes descargar|Anunciar verificar alejamiento|Cerrar ojos|Todos tocan|Esperar minuto","Vello impide adherencia|Rasurar rápido|No DEA|Sobre ropa|Un electrodo","Marcapasos|Mínimo 8 cm|Encima|Abdomen|No DEA","Electrodos se tocan|Anteroposterior|Espalda|Brazos|Uno","Sin pediátricos|Adulto sin retrasar|No desfibrilar|Esperar|Uno","Fracción compresión|Mayor 80 por ciento|50|40|No importa","Rotación|2 minutos en análisis|10|Nunca|Al quejarse","Comunicación cerrada|Orden confirmación cierre|Solo gritar|Todos hablan|No anunciar","Líder|Sin función manual controla calidad|Comprime siempre|Teléfono|Familia","DEA falla|RCP y pedir otro|Detener|Pulso repetido|Solo ventilar","Retorno pulso electrodos|Se mantienen|Retiran|Cambian|Apagan","Pausa|Menos 10 segundos|20|30|Sin límite","FV sin tratamiento|Asistolia|Sinusal|Bradicardia estable|Pulso","Error equipo|Todos igual sin control|Roles|Contar|Rotar"],
-["Ahogamiento paro|Hipóxico|Cardiaco|Hipertensivo|Sin causa","Opioides pulso mala respiración|Ventilar naloxona si hay|Solo naloxona|Heimlich|Nada","Opioides sin pulso|RCP DEA|Solo naloxona|Esperar|Lateral","Hipotermia pulso|30 a 45 segundos|2|No valorar|5 minutos","Embarazo 20 semanas|Útero izquierda|No comprimir|Sin DEA|Boca abajo","Obstrucción embarazada|Torácicas|Abdominales|Barrido|Agua","Electrocución primero|Cortar fuente|Tocar|Comprimir|Mojar","Trauma hemorragia|Controlar y RCP si paro|Mirar|No tocar|Sentar","Lesión cervical|Tracción sin retrasar RCP|No ventilar|No comprimir|Girar cuello","Hipoxia reversible|Oxigenar ventilar|Solo DEA|Agua|Esperar","Hipotérmico mojado|Retirar ropa abrigar|Dejar mojado|Frotar|Alcohol","Ahogado sin pulso|RCP ventilación prioritaria|Solo DEA|Heimlich siempre|Esperar tos","Naloxona no sustituye|Ventilación ni RCP|DEA solo|Nada|Lateral","DEA embarazo|Se usa igual|Prohibido|Un electrodo|Tras parto","Quemadura eléctrica asocia|Arritmia trauma|Solo dolor|Nada|Mejoría","Shock hemorrágico paro|Hipovolemia|Hiperoxia|Exceso volumen|Bradicardia leve","Intoxicado respira mal con pulso|Ventilar vigilar pulso|Comprimir siempre|Heimlich|DEA preventivo","Hipotermia compresiones|Se mantienen|Suspenden frío|Solo ventilar|Cada minuto","Trauma torácico sin pulso|RCP traslado precoz|Lateral|Agua|Esperar","Causa especial desconocida|Algoritmo básico sin retraso|Esperar diagnóstico|Solo DEA|No ventilar"],
-["Retorno circulación|Pulso respiración normal|Gasping|Silencio|Cianosis","Electrodos posparo|Se mantienen|Retiran|Apagan|Cambian","Respira normal inconsciente|Lateral vigilada|RCP|Sentarlo|Agua","Respira mal con pulso|Ventilar controlado|Comprimir|Heimlich|Esperar","Posparo evitar|Hiperventilación|Vigilancia|Vía aérea|Registro","Registro incluye|Tiempos ritmos descargas|Nombre|Opiniones|Nada","Entrega ideal|Menos 60 segundos|10 minutos|Sin límite|No entregar","Recurre paro|RCP inmediata|Esperar|Retirar DEA|Solo ventilar","Vigilancia posparo|Continua|Cada hora|Solo inicio|Innecesaria","Movimiento tos tras RCP|Retorno circulación|Paro seguro|Obstrucción leve|Nada","Oxígeno posparo monitoreo|Titular protocolo|Máximo sin control|Nunca|Si tose","Traslado posparo|Vigilancia DEA disponible|Retirar todo|Sentar|Sin registro","Pierde pulso traslado|RCP inmediata|Esperar llegada|Solo ventilar|Lateral","Lateral contraindicada|No respira normal|Respira normal|Tiene pulso|Inconsciente","Familia posparo|Información clara contención|Silencio|Prometer resultado|Retirarla","Causa paro posparo|Buscar informar|Ignorar|Solo DEA|No registrar","Perfusión posparo|Vigilar continuo|No importa|Día siguiente|Color","Temperatura posparo|Control protocolo|Calentar sin control|Enfriar calle sin orden|Ignorar","Tiempos sirven|Continuidad calidad|Castigar|Nada|Retrasar","Prioridad posparo|Vía aérea respiración circulación|Comer|Caminar|Retirar electrodos"],
-["Camina START|Verde inicial|Rojo|Amarillo|Negro","Orden START|Respiración perfusión mental|Mental pulso respiración|Dolor edad|Llegada","Rojo|Inmediato|Leve|Diferido|Sin prioridad","Amarillo|Diferido estable|Inmediato|Leve caminando|Negro","Verde|Leve|Inmediato|Crítico|Sin respiración","Negro múltiples|Sin respiración tras abrir vía aérea|Camina|Tose|Dolor leve","Principio triage|Salvar mayor número|Llegada|Grita más|Conocido","Primera acción múltiple|Seguridad comando|Tratar primero|Correr|Clasificar inseguro","Respiración muy rápida|Rojo|Verde|Amarillo siempre|Negro","Sin radial llenado lento|Rojo|Verde|Amarillo leve|Alta","No obedece órdenes|Rojo|Verde|Amarillo siempre|Negro","Triage|Reevaluar|Una vez|Evitar|Secreto","Zona verde|Reevaluación posterior|Alta sin revisar|Ignorar|RCP todos","Recursos insuficientes|Priorizar salvables|Llegada|Abandonar|Leves primero","Intervención triage permitida|Abrir vía aérea controlar hemorragia|Cirugía|RCP prolongada todos|Traslado sin clasificar","Comando sirve|Organizar recursos zonas|Retrasar|Clasificar solo|Nada","Tarjeta triage|Categoría datos|Decorativa|Ocultar|Cambiar sin reevaluar","Amarillo se deteriora|Rojo|Verde|Ignorar|Alta","Niños triage|Protocolo pediátrico|Ignorar|Verde siempre|Negro siempre","Error START|Quedarse primera víctima sin clasificar|Reevaluar|Pedir recursos|Asegurar escena"],
-["Falta crítica|Descargar sin verificar|Contar|Rotar|Anunciar","Final integra|Todos módulos|Solo adulto|Solo DEA|Solo teoría","Mínimo teórico|80 por ciento|50|60|100","Retroalimentación|Datos tiempos decisiones|Simpatía|Edad|Opiniones","Falla estación|Repetir tras repaso|Todo siempre|Nada|Solo teoría","Estación adulto|Reconocimiento RCP ventilación DEA|Solo pulso|Teoría|Triage","Estación pediátrica|Lactante bradicárdico mala perfusión|Adulto caminando|Verde|Obstrucción leve","Estación vía aérea|Obstrucción progresa inconsciencia|Tos leve|Pulso fuerte|DEA apagado","Estación equipo|Liderazgo comunicación rotación pausas|Silencio|Individual|No rotar","Situación especial final|Caso sorteado módulo 5|Ninguna|Solo embarazo|Solo ahogamiento","No comprimir paro|Falta crítica|Menor|Acierto|Opcional","Entrar escena insegura|Falta crítica|Valentía|Correcto|Obligatorio","Pulso tras descarga|Retrasa compresiones|Correcto|Obligatorio|Indiferente","Exceso volumen ventilar|Error grave corregible|Correcto|Obligatorio|Sin efecto","Rúbrica|Visible antes evaluar|Secreta|Cambiante|Inexistente","Aprobación práctica|Sin faltas críticas|Perfección|Asistencia|Teoría","Teoría final enfatiza|Decisiones escenario|Memoria sin contexto|Nombres|Fechas","Registro evaluación|Tiempos pausas ritmo decisiones|Nota|Opinión|Nada","Repaso reprobar|Dirigido fallos|General|Ninguno|Castigo","Egreso incluye|Técnica decisión equipo instrucción|Solo técnica|Memoria|DEA"]
+["Primera acción|Seguridad de la escena|Pulso|DEA|Compresiones","Gasping|Signo de paro|Respiración normal|Tos|Sueño","Pulso máximo|10 segundos|30|60|5","Duda de pulso|Comprimir|Esperar|Ventilar|Estetoscopio","Ritmo|100 a 120|60 a 80|80 a 100|140 a 160","Profundidad adulto|Entre 5 y 6 cm|Al menos 5 cm|Entre 3 y 4 cm|Más de 7 cm","Relación|30 a 2|15 a 2|5 a 1|30 a 5","Ventilación|1 segundo|3|5|10","Volumen|Mínimo eleva pecho|Vaciar bolsa|Máximo|Igual lactante","Tras descarga|Comprimir 2 minutos|Pulso|Apagar|Esperar","DEA no descarga|Comprimir|Esperar|Retirar|Apagar","Parche|Retirar y limpiar|Encima|No DEA|Uno","Marcapasos|Mínimo 8 cm|Encima|Abdomen|No","Mojada|Secar pecho|Igual|No DEA|Ropa","Pausa|Menos 10 segundos|20|30|Sin límite","Rotación|2 minutos|10|Nunca|Cansancio","Respira normal|Lateral vigilada|RCP|Sentar|Agua","Deja respirar|Boca arriba RCP|Lado|Agua|Esperar","Pedir ayuda|Señalar asignar|Gritar|Salir|Esperar","Suspender|Relevo capacitado|No descarga|Familia|2 minutos"],
+["Lactante|Menor 1 año|6 meses|2 años|8 años","8 años 25 kg|Electrodos pediátricos|Niño|Profundidad|Relación","Paro niño|Hipóxico|Infarto|Hipertensión|Siempre arritmia","Pulso lactante|Braquial|Carotídeo|Radial|Pedio","Pulso 50 mala perfusión|Comprimir|Observar|Esperar|DEA","Niño profundidad|5 cm|3|7|2","Lactante profundidad|4 cm|6|2|8","Un reanimador|30 a 2|15 a 2|5 a 1|Ventilar","Dos reanimadores|15 a 2|30 a 2|30 a 5|3 a 1","Lactante dos|Dos pulgares|Palma|Dos dedos|Talón","Punto|Debajo pezones esternón|Ombligo|Izquierda|Clavícula","Cabeza|Neutra leve|Hiperextensión|Flexión|Girada","Sin pediátricos|Adulto|No DEA|Esperar|Uno","Se tocan|Anteroposterior|Espalda|Brazos|Abdomen","Exceso volumen|Distensión gástrica|Mejor|Perfusión|Nada","Ahogado solo|2 min RCP llamar|Abandonar|DEA|Esperar","Colapso deportista|Cardiaca|Lenta|Sueño|Glucosa","No eleva|Reposicionar sello|Fuerza|Suspender|Abdomen","Segundo llega|Anunciar 15 a 2|Callar|Detener|Retirar","Error|Superficial miedo|Contar|Rotar|Metrónomo"],
+["Obstruye inconsciente|Lengua|Objeto siempre|Edema|Broncoespasmo","Frente mentón no|Tejidos blandos|Inclinar|Elevar|Observar","Tracción|Lesión cervical|Tos|DEA|Pulso","Ventilación|1 segundo|3|5|10","Volumen|Mínimo eleva|Vaciar|Máximo|Igual","Bolsa|Dos sello ambas manos|Uno|Sin sellar|Fuerte","Oral contraindicada|Reflejo nauseoso|Inconsciente|Mascarilla|DEA","Oral mide|Comisura ángulo mandibular|Nariz oreja|Frente mentón|Oreja hombro","Nasal contraindicada|Base cráneo|Trismo|Reflejo|Inconsciente","Aspirar|10 segundos|30|60|Sin límite","Leve|Tos eficaz|Silencio|Cianosis|Inconsciente","Leve manejo|Animar toser|Abdominales|Golpes|Barrido","Grave|5 espalda 5 abdominales|Ventilar|RCP pie|Agua","Embarazo|Torácicas|Abdominales|Barrido|Nada","Lactante nunca|Abdominales|Espalda|Torácicas|Visible","Lactante golpes|Boca abajo cabeza baja|Arriba|Sentado|Pies","Barrido ciegas|Empuja lesiona|Obligatorio|Sustituye|Ayuda","Inconsciente|Descender RCP|Pie|Agua|Esperar","Antes ventilar|Objeto visible|Aspirar|Pulso|Retirar","Tras abdominales|Evaluación médica|Nunca|Comer|Correr"],
+["FV|Caótica sin gasto|Pulso|Asistolia|Bradicardia","Desfibrilables|FV TV sin pulso|Asistolia AESP|Asistolia|Bradicardia","Descarga|Detener caos|Arrancar asistolia|Sustituir|Oxigenar","Electrodos|Seguir comprimiendo|Detener|Pulso|Ventilar","Tras descarga|2 minutos|Pulso|Retirar|Análisis","No descarga|Comprimir|Esperar|Apagar|Cambiar","Antes|Anunciar alejamiento|Ojos|Tocan|Esperar","Vello|Rasurar|No DEA|Ropa|Uno","Marcapasos|8 cm|Encima|Abdomen|No","Se tocan|Anteroposterior|Espalda|Brazos|Uno","Sin pediátricos|Adulto|No|Esperar|Uno","Fracción|Mayor 80%|50|40|Nada","Rotación|2 minutos|10|Nunca|Queja","Comunicación|Orden confirmación cierre|Gritar|Hablan|Callar","Líder|Sin función manual|Comprime|Teléfono|Familia","DEA falla|RCP pedir otro|Detener|Pulso|Ventilar","Retorno|Mantienen electrodos|Retiran|Cambian|Apagan","Pausa|Menos 10|20|30|Sin límite","FV sin tratar|Asistolia|Sinusal|Bradicardia|Pulso","Error|Sin control|Roles|Contar|Rotar"],
+["Ahogamiento|Hipóxico|Cardiaco|Hipertensivo|Nada","Opioides pulso|Ventilar naloxona|Solo naloxona|Heimlich|Nada","Opioides sin pulso|RCP DEA|Naloxona|Esperar|Lateral","Hipotermia pulso|30 a 45 segundos|2|No|300","Embarazo|Útero izquierda|No comprimir|Sin DEA|Abajo","Obstrucción embarazo|Torácicas|Abdominales|Barrido|Agua","Electrocución|Cortar fuente|Tocar|Comprimir|Mojar","Trauma|Controlar RCP|Mirar|No tocar|Sentar","Cervical|Tracción sin retrasar|No ventilar|No comprimir|Girar","Hipoxia|Oxigenar ventilar|DEA|Agua|Esperar","Mojado frío|Retirar abrigar|Dejar|Frotar|Alcohol","Ahogado sin pulso|RCP ventilación|DEA|Heimlich|Tos","Naloxona no sustituye|Ventilación RCP|DEA|Nada|Lateral","DEA embarazo|Igual|Prohibido|Uno|Parto","Eléctrica|Arritmia trauma|Dolor|Nada|Mejora","Hemorrágico|Hipovolemia|Hiperoxia|Volumen|Bradicardia","Intoxicado pulso|Ventilar vigilar|Comprimir|Heimlich|DEA","Hipotermia|Mantener compresiones|Suspender|Ventilar|Minuto","Torácico sin pulso|RCP traslado|Lateral|Agua|Esperar","Desconocida|Básico sin retraso|Diagnóstico|DEA|No ventilar"],
+["Retorno|Pulso respiración normal|Gasping|Silencio|Cianosis","Electrodos|Mantienen|Retiran|Apagan|Cambian","Respira normal|Lateral vigilada|RCP|Sentar|Agua","Respira mal pulso|Ventilar controlado|Comprimir|Heimlich|Esperar","Evitar|Hiperventilación|Vigilancia|Vía aérea|Registro","Registro|Tiempos ritmos descargas|Nombre|Opiniones|Nada","Entrega|Menos 60 segundos|600|Sin límite|No","Recurre|RCP inmediata|Esperar|Retirar|Ventilar","Vigilancia|Continua|Hora|Inicio|No","Movimiento tos|Retorno|Paro|Obstrucción|Nada","Oxígeno|Titular protocolo|Máximo|Nunca|Tose","Traslado|Vigilancia DEA|Retirar|Sentar|Sin registro","Pierde pulso|RCP|Esperar|Ventilar|Lateral","Lateral no|No respira normal|Normal|Pulso|Inconsciente","Familia|Información contención|Silencio|Prometer|Retirar","Causa|Buscar informar|Ignorar|DEA|No registrar","Perfusión|Vigilar|No importa|Mañana|Color","Temperatura|Control protocolo|Calentar|Enfriar calle|Ignorar","Tiempos|Continuidad calidad|Castigar|Nada|Retrasar","Prioridad|Vía aérea respiración circulación|Comer|Caminar|Retirar"],
+["Camina|Verde|Rojo|Amarillo|Negro","Orden|Respiración perfusión mental|Mental pulso|Dolor|Llegada","Rojo|Inmediato|Leve|Diferido|Nada","Amarillo|Diferido estable|Inmediato|Leve|Negro","Verde|Leve|Inmediato|Crítico|Sin respiración","Negro|Sin respiración tras abrir vía aérea|Camina|Tose|Dolor","Principio|Mayor número|Llegada|Grita|Conocido","Primero|Seguridad comando|Tratar|Correr|Inseguro","Respiración rápida|Rojo|Verde|Amarillo|Negro","Sin radial|Rojo|Verde|Amarillo|Alta","No obedece|Rojo|Verde|Amarillo|Negro","Triage|Reevaluar|Una vez|Evitar|Secreto","Verde zona|Reevaluar|Alta|Ignorar|RCP todos","Recursos|Priorizar salvables|Llegada|Abandonar|Leves","Permitido|Abrir vía aérea hemorragia|Cirugía|RCP todos|Sin clasificar","Comando|Organizar recursos|Retrasar|Solo|Nada","Tarjeta|Categoría datos|Decorativa|Ocultar|Cambiar","Deteriora|Rojo|Verde|Ignorar|Alta","Niños|Protocolo pediátrico|Ignorar|Verde|Negro","Error|Quedarse primera víctima|Reevaluar|Recursos|Seguridad"],
+["Crítica|Descargar sin verificar|Contar|Rotar|Anunciar","Integra|Todos módulos|Adulto|DEA|Teoría","Mínimo|80%|50|60|100","Retro|Datos tiempos decisiones|Simpatía|Edad|Opiniones","Falla|Repetir tras repaso|Todo|Nada|Teoría","Adulto|Reconocimiento RCP DEA|Pulso|Teoría|Triage","Pediátrica|Lactante mala perfusión|Caminando|Verde|Leve","Vía aérea|Obstrucción inconsciencia|Tos|Pulso|DEA apagado","Equipo|Liderazgo comunicación rotación|Silencio|Individual|No rotar","Especial|Caso módulo 5|Ninguna|Embarazo|Ahogamiento","No comprimir|Crítica|Menor|Acierto|Opcional","Insegura|Crítica|Valentía|Correcto|Obligatorio","Pulso descarga|Retrasa|Correcto|Obligatorio|Nada","Exceso volumen|Error grave|Correcto|Obligatorio|Nada","Rúbrica|Visible antes|Secreta|Cambiante|No","Práctica|Sin críticas|Perfección|Asistencia|Teoría","Teoría|Decisiones escenario|Memoria|Nombres|Fechas","Registro|Tiempos pausas ritmo|Nota|Opinión|Nada","Repaso|Dirigido|General|Ninguno|Castigo","Egreso|Técnica decisión equipo|Técnica|Memoria|DEA"]
 ];
-function quiz(i){return Q[i].map((s,n)=>{let p=s.split("|"),o=[p[1],p[2],p[3],p[4]],r=n%4,a=o.slice(r).concat(o.slice(0,r));return[p[0],a,a.indexOf(p[1])]})}
+function quiz(i){return Q[i].map((s,n)=>{let p=s.split("|"),o=p.slice(1),r=n%4,a=o.slice(r).concat(o.slice(0,r));return[p[0],a,a.indexOf(p[1])]})}
 let unlocked=+localStorage.getItem("blsUnlocked")||0;
-function render(){let b=document.getElementById("modules");b.innerHTML="";
-M.forEach((m,i)=>{let open=i<=unlocked,d=document.createElement("section");d.className="card module "+(open?"":"locked");
-d.innerHTML=`<span class="badge">${open?"Desbloqueado":"Bloqueado"}</span><h2>${m.t}</h2>`+(open?
-`<h3>Contenido profesional</h3><ul>${m.c.map(x=>`<li>${x}</li>`).join("")}</ul>
-<h3>Tips de instructor</h3><ul>${m.tips.map(x=>`<li>${x}</li>`).join("")}</ul>
-<h3>Examen: 20 preguntas, aprueba con 80% (16 de 20)</h3>
-${quiz(i).map((q,n)=>`<div class="question"><strong>${n+1}. ${q[0]}</strong>${q[1].map((o,j)=>`<label style="font-weight:normal"><input type="radio" name="m${i}q${n}" value="${j}" style="width:auto"> ${o}</label>`).join("")}</div>`).join("")}
-<button onclick="grade(${i})">Calificar</button><div class="result" id="r${i}"></div>`
-:`<p>Aprueba el módulo anterior con 80% para desbloquear.</p>`);b.appendChild(d)})}
-function grade(i){let s=0,card=document.querySelectorAll("#modules .card")[i];
-quiz(i).forEach((q,n)=>{let x=document.querySelector(`input[name=m${i}q${n}]:checked`),box=card.querySelectorAll(".question")[n];
+function showView(v){["Home","Course","Lesson","Progress","Profile"].forEach(x=>{
+document.getElementById("view"+x).style.display=x===v?"block":"none";
+let n=document.getElementById("nav"+x);if(n)n.className=x===v?"on":""});
+if(v==="Course")renderUnits();if(v==="Progress")renderProgress();if(v==="Profile")renderProfile();
+window.scrollTo({top:0,behavior:"smooth"})}
+function renderUnits(){let done=Math.min(unlocked,8),pct=Math.round(done/8*100);
+progressBar.style.width=pct+"%";progressText.innerHTML="<b>"+pct+"% completado</b>";
+progressSub.textContent=done+" de 8 unidades · Faltan "+(40-done*5)+" h";
+units.innerHTML=M.map((m,i)=>`<div class="unit ${i>unlocked?"locked":""}" onclick="${i<=unlocked?`openModule(${i})`:""}">
+<div class="num">${i<unlocked?"✓":i>unlocked?"🔒":i+1}</div>
+<div style="flex:1"><small class="red"><b>UNIDAD ${i+1}</b></small><br><b>${m.t}</b>
+<br><small class="muted">Video · Fotos · Notas del instructor</small></div>
+<b>${i<unlocked?"Completado":i>unlocked?"Bloqueado":"En curso"}</b></div>`).join("")}
+function openModule(i){let m=M[i];showView("Lesson");
+lesson.innerHTML=`<div class="hero"><span class="tag">DISPONIBLE AHORA</span>
+<p class="muted">Cursos › RCP › Lección ${i+1} · Duración: 12 min · Nivel: Básico</p>
+<h1 style="font-size:44px">RCP</h1><h2>${m.t}</h2><div style="font-size:64px">▶️ 🫀</div>
+<p class="muted">Protocolo actualizado · AHA · ERC · Guías vigentes</p></div>
+<div class="card"><h2>PROTOCOLO ACTUALIZADO</h2>
+${m.c.map((x,n)=>`<p><span class="num" style="display:inline-flex;width:30px;height:30px;margin-right:10px">${n+1}</span>${x}</p>`).join("")}
+<div class="card" style="background:#160a1d"><b>NOTA DEL INSTRUCTOR</b>
+<p class="muted">“${m.tip}”</p><b>Instructor Carlos H.</b><br><span class="muted">CH GROUP | Paramédico</span></div></div>
+<div class="card"><h2>Evaluación · 20 preguntas</h2><p class="muted">Aprueba con 80% (16 de 20). Pregunta 1 de 20 · Complejidad: Media</p>
+${quiz(i).map((q,n)=>`<div class="question"><small class="red"><b>Pregunta ${n+1} de 20</b></small>
+<h3>¿${q[0]}?</h3>${q[1].map((o,j)=>`<label><input type="radio" name="m${i}q${n}" value="${j}"><b>${"ABCD"[j]}</b>&nbsp; ${o}</label>`).join("")}</div>`).join("")}
+<button class="wide" onclick="grade(${i})">Finalizar evaluación&nbsp;&nbsp;›</button>
+<div id="result" style="font-weight:bold;margin-top:16px;line-height:1.6"></div></div>`}
+function grade(i){let s=0;quiz(i).forEach((q,n)=>{
+let x=document.querySelector(`input[name=m${i}q${n}]:checked`),box=document.querySelectorAll(".question")[n];
 box.classList.remove("correct","wrong");let old=box.querySelector(".feedback");if(old)old.remove();
 let f=document.createElement("div");f.className="feedback";
-if(x&&+x.value===q[2]){s++;box.classList.add("correct");f.textContent="✓ Respuesta correcta"}
-else{box.classList.add("wrong");f.textContent=(x?"✗ Respuesta incorrecta. ":"✗ Sin responder. ")+"La correcta es: "+q[1][q[2]]}
+if(x&&+x.value===q[2]){s++;box.classList.add("correct");f.textContent="✓ Correcta"}
+else{box.classList.add("wrong");f.textContent="✗ Incorrecta. La correcta es: "+q[1][q[2]]}
 box.appendChild(f)});
-let percent=Math.round(s/20*100),r=document.getElementById("r"+i);
-if(s>=16){r.innerHTML=i===7?`✅ APROBADO: ${s} de 20 (${percent}%). Curso completado. Certificado listo.`
-:`✅ APROBADO: ${s} de 20 (${percent}%). Alcanzaste el 80%. Siguiente módulo desbloqueado.`;
-if(i===7)showCertificate(s);
-if(i===unlocked&&unlocked<M.length-1){unlocked++;localStorage.setItem("blsUnlocked",unlocked);setTimeout(render,2500)}}
-else r.innerHTML=`❌ NO APROBADO: ${s} de 20 (${percent}%). Necesitas 80% (16 de 20). Debes hacerlo nuevamente.<br><br><button onclick="retry(${i})">Hacerlo nuevamente</button>`;
-r.scrollIntoView({behavior:"smooth",block:"center"})}
-function retry(i){document.querySelectorAll(`input[name^="m${i}q"]`).forEach(x=>x.checked=false);
-let card=document.querySelectorAll("#modules .card")[i];
-card.querySelectorAll(".question").forEach(box=>{box.classList.remove("correct","wrong");let f=box.querySelector(".feedback");if(f)f.remove()});
-document.getElementById("r"+i).textContent="";card.scrollIntoView({behavior:"smooth"})}
-function saveCertConfig(){let cfg={institution:cfgInstitution.value.trim(),instructor:cfgInstructor.value.trim(),
-director:cfgDirector.value.trim(),city:cfgCity.value.trim(),hours:cfgHours.value.trim(),mode:cfgMode.value.trim()};
-localStorage.setItem("blsCertConfig",JSON.stringify(cfg));applyCertConfig();alert("Datos del certificado guardados.")}
-function applyCertConfig(){let cfg=JSON.parse(localStorage.getItem("blsCertConfig")||"{}");
-if(cfg.institution)certInstitution.textContent=cfg.institution.toUpperCase();
-if(cfg.instructor)certInstructor.textContent=cfg.instructor;
-if(cfg.director)certDirector.textContent=cfg.director;
-if(cfg.city)certCity.textContent=cfg.city;
-if(cfg.hours)certHours.textContent=cfg.hours;
-if(cfg.mode)certMode.textContent=cfg.mode;
-cfgInstitution.value=cfg.institution||"";cfgInstructor.value=cfg.instructor||"";
-cfgDirector.value=cfg.director||"";cfgCity.value=cfg.city||"";
-cfgHours.value=cfg.hours||"";cfgMode.value=cfg.mode||""}
-function makeFolio(cedula){return "BLS-"+new Date().getFullYear()+"-"+String(cedula).slice(-6)+"-"+Math.random().toString(36).slice(2,6).toUpperCase()}
-function showCertificate(score){
-let session=JSON.parse(localStorage.getItem("blsSession")||"{}");
-let name=session.name||localStorage.getItem("blsStudentName")||"Estudiante";
-let cedula=session.cedula||localStorage.getItem("blsStudentCedula")||"";
-let percent=Math.round(score/20*100);
-let date=new Date().toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"});
-let folio=makeFolio(cedula);
-certName.textContent=name;certCedula.textContent=cedula;
-certScore.textContent=score+" de 20";certPercent.textContent=percent+"%";
-certDate.textContent=date;certFolio.textContent=folio;applyCertConfig();
-certificate.style.display="block";
-localStorage.setItem("blsCertificate",JSON.stringify({name,cedula,score,percent,date,folio}));
-setTimeout(()=>certificate.scrollIntoView({behavior:"smooth"}),600)}
-function printCertificate(){document.body.classList.add("print-cert");window.print();
-setTimeout(()=>document.body.classList.remove("print-cert"),500)}
+let pct=Math.round(s/20*100);
+if(s>=16){result.innerHTML=`<span style="color:#22c55e;font-size:24px">✓ ¡Aprobaste la evaluación!</span><br>Calificación: ${s} / 20 (${pct}%)`;
+if(i===7)saveCertificate(s);
+if(i===unlocked&&unlocked<8){unlocked++;localStorage.setItem("blsUnlocked",unlocked)}
+result.innerHTML+=`<br><br><button onclick="showView('Course')">Continuar capacitación</button>`}
+else result.innerHTML=`<span class="red">No aprobaste: ${s} / 20 (${pct}%). Necesitas 80%.</span><br><br><button onclick="openModule(${i})">Hacerlo nuevamente</button>`;
+result.scrollIntoView({behavior:"smooth"})}
+function price(){return +localStorage.getItem("blsPrice")||49900}
+function money(n){return "$ "+n.toLocaleString("es-CO")}
+function saveCertificate(score){let s=JSON.parse(localStorage.getItem("blsSession")||"{}");
+localStorage.setItem("blsCertificate",JSON.stringify({name:s.name,cedula:s.cedula,score,
+percent:Math.round(score/20*100),date:new Date().toLocaleDateString("es-CO"),
+folio:"BLS-"+new Date().getFullYear()+"-"+String(s.cedula||"").slice(-6)}))}
+function renderProgress(){let done=Math.min(unlocked,8);
+progressInfo.innerHTML=`<b>${Math.round(done/8*100)}% completado</b><p class="muted">${done} de 8 módulos aprobados</p>`;
+let c=JSON.parse(localStorage.getItem("blsCertificate")||"null");
+if(!c){certificateBox.innerHTML=`<div class="card" style="text-align:center"><div class="lock">🔒</div>
+<h3>Certificado bloqueado</h3><p class="muted">Aprueba la evaluación final para desbloquearlo.</p></div>`;return}
+let paid=localStorage.getItem("blsCertPaid")==="1";
+if(!paid){certificateBox.innerHTML=`<div class="card" style="text-align:center">
+<div style="font-size:58px;color:#22c55e">✓</div><h2>¡Aprobaste la evaluación!</h2>
+<p class="muted">Felicidades, completaste satisfactoriamente tu capacitación.</p>
+<p><b>${c.score} / 20</b> · RCP Reanimación Cardiopulmonar · 40 HORAS</p>
+<div class="cert" style="filter:blur(1px)"><small>CERTIFICADO DE CAPACITACIÓN</small><h2>Certificado</h2>
+<p>RCP · Reanimación Cardiopulmonar</p><div class="lock">🔒</div><b>Certificado bloqueado</b>
+<p>Paga solo para descargar tu certificado oficial de 40 horas.</p></div>
+<p>Descarga tu certificado<br><small class="muted">Acceso inmediato en PDF</small>
+<span class="price" style="float:right">${money(price())}</span></p>
+<button class="wide" onclick="payCert()">🔒 Pagar y descargar certificado&nbsp;&nbsp;›</button>
+<p class="muted">Pago seguro · Descarga inmediata · PDF oficial</p></div>`;return}
+certificateBox.innerHTML=`<p style="color:#22c55e"><b>¡FELICIDADES! CERTIFICADO DESBLOQUEADO · Pago confirmado ✓</b></p>
+<div class="cert"><div class="logo" style="color:#111">CH<small>CH GROUP</small><span>ACADEMIA DIGITAL</span></div>
+<p><small>CERTIFICADO DE CAPACITACIÓN</small></p><h1 style="font-size:52px;margin:6px">RCP</h1>
+<h3>Reanimación Cardiopulmonar</h3><p>Certifica que</p><h2>${c.name}</h2>
+<p>C.C. ${c.cedula} ha completado satisfactoriamente el curso de<br><b>RCP · Reanimación Cardiopulmonar</b></p>
+<p><b>40</b> HORAS&nbsp;&nbsp; <b>APROBADO</b> ${c.percent}%&nbsp;&nbsp; <b>${c.date}</b></p>
+<img alt="QR" width="110" src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(c.folio)}">
+<p><small>VERIFICACIÓN<br>${c.folio}</small></p></div>
+<button class="wide" style="margin-top:16px" onclick="window.print()">Descargar certificado (PDF) ⬇</button>
+<button class="ghost" onclick="navigator.share?navigator.share({title:'Mi certificado RCP',text:'Certificado CH GROUP '+ '${c.folio}'}):alert('Folio: ${c.folio}')">Compartir certificado</button>`}
+function payCert(){if(confirm("Confirmar pago de "+money(price())+" para desbloquear el certificado?")){
+localStorage.setItem("blsCertPaid","1");renderProgress()}}
 function getUsers(){return JSON.parse(localStorage.getItem("blsUsers")||"[]")}
 function saveUsers(u){localStorage.setItem("blsUsers",JSON.stringify(u))}
 async function hashPassword(t){let h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
@@ -203,77 +261,66 @@ function showRegister(){registerForm.style.display="block";loginForm.style.displ
 function showLogin(){registerForm.style.display="none";loginForm.style.display="block";recoverForm.style.display="none"}
 function showRecover(){registerForm.style.display="none";loginForm.style.display="none";recoverForm.style.display="block"}
 regCedula.addEventListener("input",function(){this.value=this.value.replace(/\D/g,"")});
-registerForm.addEventListener("submit",async function(e){e.preventDefault();
+registerForm.addEventListener("submit",async e=>{e.preventDefault();
 let name=regName.value.trim().replace(/\s+/g," "),cedula=regCedula.value.trim(),
 email=regEmail.value.trim().toLowerCase(),pass=regPassword.value;
-if(name.split(" ").length<2)return showError("✗ Escribe nombre y apellido completos.");
+if(name.split(" ").length<2)return showError("✗ Nombre y apellido completos.");
 if(cedula.length<6||cedula.length>12)return showError("✗ Cédula inválida.");
 if(pass.length<8)return showError("✗ Contraseña mínimo 8 caracteres.");
 if(pass!==regPassword2.value)return showError("✗ Las contraseñas no coinciden.");
 let users=getUsers();
-if(users.some(u=>u.email===email))return showError("✗ Ese correo ya está registrado.");
-if(users.some(u=>u.cedula===cedula))return showError("✗ Esa cédula ya está registrada.");
-users.push({name,cedula,email,passwordHash:await hashPassword(pass),role:"student",blocked:false,createdAt:new Date().toISOString()});
+if(users.some(u=>u.email===email))return showError("✗ Correo ya registrado.");
+if(users.some(u=>u.cedula===cedula))return showError("✗ Cédula ya registrada.");
+users.push({name,cedula,email,passwordHash:await hashPassword(pass),blocked:false});
 saveUsers(users);startSession(email)});
-loginForm.addEventListener("submit",async function(e){e.preventDefault();
+loginForm.addEventListener("submit",async e=>{e.preventDefault();
 let email=loginEmail.value.trim().toLowerCase(),pass=loginPassword.value;
 if(email===ADMIN_EMAIL&&pass===ADMIN_PASSWORD){
 localStorage.setItem("blsSession",JSON.stringify({email,role:"admin",name:"Administrador",cedula:""}));enterApp();return}
-let user=getUsers().find(u=>u.email===email);
-if(!user)return showError("✗ Correo no registrado.");
-if(user.blocked)return showError("✗ Cuenta bloqueada. Contacta al administrador.");
-if(user.passwordHash!==await hashPassword(pass))return showError("✗ Contraseña incorrecta.");
+let u=getUsers().find(x=>x.email===email);
+if(!u)return showError("✗ Correo no registrado. Crea tu cuenta gratis.");
+if(u.blocked)return showError("✗ Cuenta bloqueada.");
+if(u.passwordHash!==await hashPassword(pass))return showError("✗ Contraseña incorrecta.");
 startSession(email)});
-function startSession(email){let user=getUsers().find(u=>u.email===email);
-localStorage.setItem("blsSession",JSON.stringify({email,role:user.role,name:user.name,cedula:user.cedula}));
-localStorage.setItem("blsStudentName",user.name);
-localStorage.setItem("blsStudentCedula",user.cedula);
-localStorage.setItem("blsStudentEmail",user.email);enterApp()}
-async function sendRecoveryCode(){
-let email=recoverEmail.value.trim().toLowerCase();
-let user=getUsers().find(u=>u.email===email);
-if(!user)return showError("✗ Ese correo no está registrado.");
+function startSession(email){let u=getUsers().find(x=>x.email===email);
+localStorage.setItem("blsSession",JSON.stringify({email,role:"student",name:u.name,cedula:u.cedula}));enterApp()}
+async function sendRecoveryCode(){let email=recoverEmail.value.trim().toLowerCase();
+let u=getUsers().find(x=>x.email===email);if(!u)return showError("✗ Correo no registrado.");
 let code=String(Math.floor(100000+Math.random()*900000));
-localStorage.setItem("blsRecovery",JSON.stringify({email,code,expires:Date.now()+10*60*1000}));
+localStorage.setItem("blsRecovery",JSON.stringify({email,code,expires:Date.now()+600000}));
 if(EMAILJS_SERVICE&&EMAILJS_TEMPLATE&&EMAILJS_PUBLIC_KEY){
 await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},
 body:JSON.stringify({service_id:EMAILJS_SERVICE,template_id:EMAILJS_TEMPLATE,user_id:EMAILJS_PUBLIC_KEY,
-template_params:{to_email:email,to_name:user.name,code}})});
+template_params:{to_email:email,to_name:u.name,code}})});
 showError("✓ Código enviado a tu correo. Vence en 10 minutos.")}
-else showError("⚠ EmailJS aún no conectado. Código de prueba: "+code)}
-async function resetPassword(){
-let email=recoverEmail.value.trim().toLowerCase(),code=recoverCode.value.trim(),pass=newPassword.value;
+else showError("⚠ Correo aún no conectado. Código de prueba: "+code)}
+async function resetPassword(){let email=recoverEmail.value.trim().toLowerCase();
 let saved=JSON.parse(localStorage.getItem("blsRecovery")||"null");
-if(!saved||saved.email!==email||saved.code!==code)return showError("✗ Código incorrecto.");
-if(Date.now()>saved.expires)return showError("✗ El código venció. Pide uno nuevo.");
-if(pass.length<8)return showError("✗ Nueva contraseña mínimo 8 caracteres.");
-let users=getUsers();users.find(u=>u.email===email).passwordHash=await hashPassword(pass);
-saveUsers(users);localStorage.removeItem("blsRecovery");
-showError("✓ Contraseña cambiada. Ya puedes ingresar.");showLogin()}
-function renderAdmin(){
-let session=JSON.parse(localStorage.getItem("blsSession")||"null");
-if(!session||session.role!=="admin"){adminPanel.style.display="none";return}
-adminPanel.style.display="block";let users=getUsers();
-adminUsers.innerHTML=users.length?users.map((u,i)=>`<div class="question"><strong>${u.name}</strong><br>
-C.C. ${u.cedula} · ${u.email}<br>Estado: ${u.blocked?"Bloqueado":"Activo"}<br><br>
-<button onclick="adminReset(${i})">Restablecer contraseña</button>
-<button onclick="adminBlock(${i})" style="background:${u.blocked?"#1e9e57":"#d64545"}">${u.blocked?"Desbloquear":"Bloquear"}</button></div>`).join("")
-:"<p>No hay estudiantes registrados todavía.</p>"}
+if(!saved||saved.email!==email||saved.code!==recoverCode.value.trim())return showError("✗ Código incorrecto.");
+if(Date.now()>saved.expires)return showError("✗ Código vencido.");
+if(newPassword.value.length<8)return showError("✗ Contraseña mínimo 8 caracteres.");
+let users=getUsers();users.find(u=>u.email===email).passwordHash=await hashPassword(newPassword.value);
+saveUsers(users);localStorage.removeItem("blsRecovery");showError("✓ Contraseña cambiada.");showLogin()}
+function renderProfile(){let s=JSON.parse(localStorage.getItem("blsSession")||"{}");
+profileInfo.innerHTML=`<h3>${s.name}</h3><p class="muted">${s.email}<br>${s.cedula?"C.C. "+s.cedula:"Administrador"}</p>`;
+adminPanel.style.display=s.role==="admin"?"block":"none";
+if(s.role!=="admin")return;
+certPrice.value=price();statPrice.textContent=money(price());
+let users=getUsers();statUsers.textContent=users.length;
+adminUsers.innerHTML=users.length?users.map((u,i)=>`<div class="unit"><div style="flex:1">
+<b>${u.name}</b><br><small class="muted">C.C. ${u.cedula} · ${u.email} · ${u.blocked?"Bloqueado":"Activo"}</small></div>
+<button onclick="adminReset(${i})">Restablecer clave</button>
+<button onclick="adminBlock(${i})" style="background:${u.blocked?"#16a34a":"#7f1d1d"}">${u.blocked?"Desbloquear":"Bloquear"}</button></div>`).join("")
+:'<p class="muted">No hay alumnos registrados todavía.</p>'}
 async function adminReset(i){let temp="BLS"+Math.floor(100000+Math.random()*900000);
 let users=getUsers();users[i].passwordHash=await hashPassword(temp);saveUsers(users);
-alert("Contraseña temporal para "+users[i].email+": "+temp)}
-function adminBlock(i){let users=getUsers();users[i].blocked=!users[i].blocked;saveUsers(users);renderAdmin()}
-function enterApp(){
-loginScreen.style.display="none";app.style.display="block";
-let session=JSON.parse(localStorage.getItem("blsSession")||"null");
-welcome.textContent=session&&session.role==="admin"?"Administrador":
-"Estudiante: "+session.name+" · C.C. "+session.cedula+" · "+session.email;
-applyCertConfig();renderAdmin();
-let saved=localStorage.getItem("blsCertificate");
-if(saved){let c=JSON.parse(saved);certName.textContent=c.name;certCedula.textContent=c.cedula||"";
-certScore.textContent=c.score+" de 20";certPercent.textContent=c.percent+"%";
-certDate.textContent=c.date;certFolio.textContent=c.folio||"";certificate.style.display="block"}
-render()}
+alert("Clave temporal para "+users[i].email+": "+temp)}
+function adminBlock(i){let users=getUsers();users[i].blocked=!users[i].blocked;saveUsers(users);renderProfile()}
+function savePrice(){let p=+certPrice.value;if(p>0){localStorage.setItem("blsPrice",p);renderProfile();alert("Precio actualizado: "+money(p))}}
+function enterApp(){loginScreen.style.display="none";app.style.display="block";
+let s=JSON.parse(localStorage.getItem("blsSession")||"{}");
+hello.textContent="Hola, "+(s.name||"Usuario").split(" ")[0];
+avatar.textContent=(s.name||"U")[0].toUpperCase();showView("Home")}
 function logout(){localStorage.removeItem("blsSession");location.reload()}
 if(localStorage.getItem("blsSession"))enterApp();
 </script></body></html>
