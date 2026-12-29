@@ -22,15 +22,15 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 .crear{background:transparent;color:#fff;border:1px solid #ef4444}
 .aprende{margin:26px 0;padding:16px;border:1px solid #334155;border-radius:14px;background:rgba(15,23,42,.75)}
 .pie{color:#cbd5e1;font-size:13px}
-#registro,#app,#curso,#leccion,#olvido,#admin,#certificado{display:none}
+#registro,#app,#curso,#leccion,#olvido,#admin,#certificado,#proceso{display:none}
 .top{display:flex;justify-content:space-between;align-items:center;text-align:left}
 .top img{width:64px;height:64px;border-radius:14px}.buscador{margin:18px 0}
 .tarjeta{text-align:left;background:linear-gradient(135deg,#111827,#7f1d1d);border:1px solid #ef4444;border-radius:18px;padding:20px}
 .etiqueta{display:inline-block;background:#dc2626;padding:5px 10px;border-radius:7px;font-size:12px;font-weight:bold}
 .tarjeta h1{margin:10px 0 2px;font-size:42px}
 .grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}
-.tema{background:#1e293b;border-radius:14px;padding:16px 6px;font-size:13px;font-weight:bold;min-height:104px}
-.tema.activo{border:2px solid #dc2626;background:#111827;cursor:pointer}
+.tema{background:#1e293b;border-radius:14px;padding:16px 6px;font-size:13px;font-weight:bold;min-height:104px;cursor:pointer}
+.tema.activo{border:2px solid #dc2626;background:#111827}
 .tema small{display:block;color:#94a3b8;margin-top:7px}
 .nav{position:fixed;left:0;right:0;bottom:0;background:#020617;border-top:1px solid #334155;display:flex;justify-content:space-around;padding:11px 0;font-size:12px;z-index:5}
 .nav b{color:#ef4444}.volver{text-align:left;color:#ef4444;font-weight:bold;cursor:pointer;font-size:17px}
@@ -44,10 +44,11 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 .video{background:#000;border:2px dashed #ef4444;border-radius:16px;padding:42px 16px;margin:14px 0;color:#cbd5e1}
 .video .play{font-size:54px;color:#ef4444}
 .mapa{background:#0f172a;border:1px solid #ef4444;border-radius:16px;padding:18px;margin:14px 0;line-height:1.5}
-.caja{background:#7f1d1d;border:1px solid #ef4444;border-radius:12px;padding:11px;font-weight:bold}
+.caja{background:#7f1d1d;border:1px solid #ef4444;border-radius:12px;padding:11px;font-weight:bold;margin-top:10px}
 .flecha{color:#ef4444;font-size:22px;font-weight:bold}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mini{background:#1e293b;border-radius:12px;padding:12px;font-size:14px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.mini{background:#1e293b;border-radius:12px;padding:12px;font-size:14px}
 .tituloSeccion{text-align:left;margin:26px 0 6px}
+.guia{font-size:64px;text-align:center;padding:14px;background:#0f172a;border:1px dashed #ef4444;border-radius:14px;margin:10px 0}
 .pregunta{text-align:left;background:#fff;color:#111827;border-radius:15px;padding:16px;margin:12px 0;line-height:1.45}
 .pregunta label{display:block;padding:10px;border:1px solid #e5e7eb;border-radius:10px;margin:8px 0;cursor:pointer}
 .pregunta input{width:auto;margin:0 8px 0 0;padding:0}
@@ -93,11 +94,11 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <img class="logo" src="icon-512.png.png" style="margin-top:18px">
 <h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
 <h1>Crear cuenta</h1>
-<p class="sub">Regístrate gratis para comenzar</p>
+<p class="sub">Regístrate gratis para comenzar. Tu nombre y tu cédula saldrán en tu certificado.</p>
 <input id="regNombre" placeholder="👤  Nombre completo">
 <input id="regCedula" inputmode="numeric" placeholder="🪪  Número de cédula">
 <input id="regCorreo" type="email" placeholder="✉️  Correo electrónico">
-<div class="clave"><input id="regClave" type="password" placeholder="🔒  Crear contraseña"><span onclick="verClave('regClave',this)">👁️</span></div>
+<div class="clave"><input id="regClave" type="password" placeholder="🔒  Crea tu contraseña"><span onclick="verClave('regClave',this)">👁️</span></div>
 <div class="clave"><input id="regClave2" type="password" placeholder="🔒  Confirmar contraseña"><span onclick="verClave('regClave2',this)">👁️</span></div>
 <button class="ingresar" onclick="registrar()">Crear mi cuenta &nbsp;›</button>
 <p>¿Ya tienes cuenta?</p>
@@ -130,15 +131,26 @@ button{width:100%;padding:16px;margin:9px 0;border:0;border-radius:11px;font-siz
 <h3 style="text-align:left">TEMAS DE CAPACITACIÓN</h3>
 <div class="grid">
 <div class="tema activo" onclick="abrirCurso()">❤️<br>RCP<small>Disponible<br><span class="rojoTxt">Ingresar ›</span></small></div>
-<div class="tema">🔒<br>PRIMEROS AUXILIOS<small>PRÓXIMAMENTE</small></div>
-<div class="tema">🔒<br>HEMORRAGIAS<small>PRÓXIMAMENTE</small></div>
-<div class="tema">🔒<br>VÍA AÉREA<small>PRÓXIMAMENTE</small></div>
-<div class="tema">🔒<br>RESCATE VEHICULAR<small>PRÓXIMAMENTE</small></div>
-<div class="tema">🔒<br>MATERIALES PELIGROSOS<small>PRÓXIMAMENTE</small></div>
+<div class="tema" onclick="enProceso('PRIMEROS AUXILIOS')">🔒<br>PRIMEROS AUXILIOS<small>PRÓXIMAMENTE<br><span class="rojoTxt">Ver ›</span></small></div>
+<div class="tema" onclick="enProceso('HEMORRAGIAS')">🔒<br>HEMORRAGIAS<small>PRÓXIMAMENTE<br><span class="rojoTxt">Ver ›</span></small></div>
+<div class="tema" onclick="enProceso('VÍA AÉREA')">🔒<br>VÍA AÉREA<small>PRÓXIMAMENTE<br><span class="rojoTxt">Ver ›</span></small></div>
+<div class="tema" onclick="enProceso('RESCATE VEHICULAR')">🔒<br>RESCATE VEHICULAR<small>PRÓXIMAMENTE<br><span class="rojoTxt">Ver ›</span></small></div>
+<div class="tema" onclick="enProceso('MATERIALES PELIGROSOS')">🔒<br>MATERIALES PELIGROSOS<small>PRÓXIMAMENTE<br><span class="rojoTxt">Ver ›</span></small></div>
 </div>
 <button class="crear" id="btnAdmin" style="display:none" onclick="abrirAdmin()">👑 Panel del Administrador</button>
 <button class="crear" onclick="salir()">Cerrar sesión</button>
 <div class="nav"><b>⌂<br>Inicio</b><span onclick="abrirCurso()">📖<br>Cursos</span><span onclick="abrirCurso()">📊<br>Mi progreso</span><span>👤<br>Perfil</span></div>
+</div>
+
+<div id="proceso" class="pantalla">
+<div class="volver" onclick="mostrar('app')">‹ Atrás</div>
+<img class="logo" src="icon-512.png.png" style="margin-top:30px">
+<h2>CH GROUP<br><span>ACADEMIA DIGITAL</span></h2>
+<h1 style="font-size:32px">🚧 En proceso</h1>
+<p class="sub" id="textoProceso">Este curso está en proceso.</p>
+<div class="aprende">🎓 Estamos preparando este contenido<br><span class="rojoTxt">para ti.</span></div>
+<button class="ingresar" onclick="mostrar('app')">‹ Volver a los cursos</button>
+<p class="pie">CH GROUP &nbsp;|&nbsp; Academia Digital</p>
 </div>
 
 <div id="curso" class="pantalla">
@@ -183,7 +195,6 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 const ADMIN_CORREO='admin@bls.com',ADMIN_CLAVE='Admin2026';
 const EMAILJS_SERVICE='',EMAILJS_TEMPLATE='',EMAILJS_PUBLIC_KEY='';
 
-// Tus 7 módulos CH GROUP + evaluación final de las actualizaciones
 const M=[
 {t:"Fundamentos y seguridad",s:"Escena 360°, respuesta, respiración y pulso",c:["Seguridad 360 grados antes del contacto. Si no es segura, no ingresar.","Respuesta, activación con órdenes dirigidas y DEA en paralelo.","Respiración y pulso máximo 10 segundos. Gasping es paro. Ante duda, comprimir.","Compresiones 100 a 120 por minuto, 5 a 6 cm, expansión completa, pausas menores de 10 segundos.","Ventilación 1 segundo, solo elevar pecho, 30 a 2. Sin barrera o entrenamiento, solo compresiones.","DEA: encender, electrodos, nadie toca en análisis, verificar alejamiento y comprimir 2 minutos tras descarga.","Posición lateral si respira normal e inconsciente sin trauma, con vigilancia continua."],tips:["Frase ancla: reconocer, activar, comprimir, desfibrilar.","Cronometrar hasta la primera compresión.","Corregir buscar pulso tras la descarga."]},
 {t:"Cadena de supervivencia única",s:"Una sola cadena para adultos, niños, dentro y fuera del hospital · AHA 2025",c:["Reconocer el paro y activar la respuesta de emergencia.","RCP de alta calidad inmediata.","Desfibrilación rápida con DEA.","Soporte vital avanzado y traslado.","Cuidados posparo y recuperación.","La misma cadena aplica en adulto, niño, dentro y fuera del hospital.","Cada eslabón depende del anterior: sin reconocimiento no hay compresión precoz."],tips:["Enseñar la cadena como una sola historia.","Cronometrar reconocimiento a primera compresión.","Corregir saltarse la activación."]},
@@ -208,8 +219,11 @@ function quiz(i){return Q[i].map((s,n)=>{let p=s.split("|"),o=p.slice(1),r=n%4,a
 let desbloqueado=+localStorage.getItem('blsUnlocked')||0;
 
 function mostrar(id){
-['login','registro','app','curso','leccion','olvido','admin','certificado'].forEach(x=>document.getElementById(x).style.display='none');
+['login','registro','app','curso','leccion','olvido','admin','certificado','proceso'].forEach(x=>document.getElementById(x).style.display='none');
 document.getElementById(id).style.display='block';window.scrollTo(0,0);}
+function enProceso(nombre){
+textoProceso.textContent='El curso de '+nombre+' está en proceso. Pronto estará disponible en CH GROUP Academia Digital.';
+mostrar('proceso');}
 function verClave(id,ojo){const c=document.getElementById(id);c.type=c.type==='password'?'text':'password';ojo.textContent=c.type==='password'?'👁️':'🙈';}
 function todosLosUsuarios(){const l=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
 if(k&&k.startsWith('usuario_')){try{l.push(JSON.parse(localStorage.getItem(k)))}catch(e){}}}return l;}
@@ -285,36 +299,149 @@ btnFinal.disabled=desbloqueado<7;
 btnCertificado.textContent=localStorage.getItem('blsCertificate')?'🎓 Ver mi certificado':'🔒 Certificado';
 mostrar('curso');}
 
-const leccion1=`<div class="paso"><b>1. Seguridad de la escena · revisión 360°</b><br><br>
+const leccion1=`
+<div class="paso"><b>🎯 Objetivos de aprendizaje</b><br>
+Al finalizar serás capaz de:<br>
+- Reconocer un paro en menos de 10 segundos.<br>
+- Activar correctamente emergencias.<br>
+- Comprimir con alta calidad en un adulto.<br>
+- Abrir la vía aérea y ventilar sin hiperventilar.<br>
+- Operar el DEA de forma segura.<br>
+- Resolver situaciones especiales.<br>
+- Aplicar posición lateral y saber cuándo suspender la RCP.</div>
+<div class="paso"><b>1. Fundamento del soporte vital básico</b><br>
+<b>Definición:</b> maniobras sin equipamiento avanzado para mantener perfusión cerebral y coronaria hasta el soporte vital avanzado.<br>
+<b>Problema:</b> en el paro cesa el gasto cardiaco y el cerebro tolera muy pocos minutos sin oxígeno.<br>
+<b>Principio central:</b> comprimir pronto, comprimir bien y desfibrilar pronto si el ritmo es desfibrilable.<br>
+<b>Error más grave:</b> retrasar compresiones por dudas o por buscar pulso demasiado tiempo.</div>
+<div class="paso"><b>2. Cadena de supervivencia</b><br>
+1. Reconocimiento y activación.<br>2. RCP de alta calidad.<br>3. Desfibrilación rápida con DEA.<br>
+4. Soporte vital avanzado.<br>5. Cuidados posparo.<br>6. Recuperación.<br>
+Un reconocimiento tardío reduce el valor de todo lo demás.</div>
+<div class="paso"><b>3. Seguridad de la escena · revisión 360°</b><br>
 👆 <b>Arriba:</b> cables, objetos que puedan caer, estructuras inestables.<br>
-👇 <b>Abajo:</b> líquidos, sangre, vidrios, piso resbaloso, cables en el suelo.<br>
-👈👉 <b>A los lados:</b> tránsito, fuego, humo, animales, personas agresivas.<br>
-🔄 <b>Detrás de ti:</b> tu ruta de salida y por dónde llegará la ayuda.<br><br>
-Si la escena no es segura, no entres. Pide ayuda especializada y espera.</div>
-<div class="paso"><b>2. Comprueba si responde</b><br>Toca firmemente los hombros y grita cerca del oído: <b>“¿Está bien? ¿Me escucha?”</b><br>Si responde, déjalo en la posición en que lo encontraste si no hay peligro, vigílalo y pide ayuda.</div>
-<div class="paso"><b>3. Activa ayuda de inmediato</b><br>Si no responde, grita pidiendo ayuda. Señala a una persona concreta: <b>“Usted, llame a emergencias y traiga un DEA”</b>.<br>Si estás solo, llama en altavoz sin alejarte de la víctima.</div>
-<div class="paso"><b>4. Verifica respiración Y pulso al mismo tiempo</b><br>Máximo <b>10 segundos</b>, las dos cosas a la vez:<br><br>
-👀 <b>Respiración:</b> mira si el pecho se eleva de forma normal y regular.<br>
-✋ <b>Pulso adulto y niño:</b> carotídeo, al lado de la tráquea.<br>
-👶 <b>Pulso lactante:</b> braquial, en la cara interna del brazo.</div>
-<div class="paso"><b>5. Decide sin demorarte</b><br>
-✅ Respira normal y tiene pulso: vigila y espera ayuda.<br>
-❌ No respira normal, no tiene pulso o tienes duda: <b>inicia RCP de inmediato</b> y usa el DEA en cuanto llegue.</div>
+👇 <b>Abajo:</b> líquidos, sangre, vidrios, piso resbaloso.<br>
+👈👉 <b>A los lados:</b> tránsito, fuego, humo, animales, violencia.<br>
+🔄 <b>Detrás:</b> tu ruta de salida y por dónde llegará la ayuda.<br>
+Si no es segura, no entres. Pide ayuda especializada y espera. La seguridad se reevalúa todo el tiempo.</div>
+<div class="paso"><b>4. Comprobación de la respuesta</b><br>
+Toca firmemente los hombros y grita: <b>“¿Está bien? ¿Me escucha?”</b><br>
+✅ Si responde: no lo muevas si no hay peligro, valora quejas, pide ayuda y vigila.<br>
+❌ Si no responde: grita ayuda y sigue de inmediato.<br>
+Movimientos ocasionales o jadeos no son respuesta consciente.</div>
+<div class="paso"><b>5. Activación de emergencias</b><br>
+Señala a una persona concreta: <b>“Usted, llame a emergencias. Usted, traiga el DEA”</b>.<br>
+Al llamar informa: ubicación exacta, qué ocurrió, número de víctimas, edad aproximada, consciencia, respiración y maniobras en curso.<br>
+Si estás solo, llama en altavoz sin alejarte. El DEA se busca en paralelo.</div>
+<div class="paso"><b>6. Respiración y pulso · máximo 10 segundos</b><br>
+👀 Respiración normal: pecho que se eleva regular y eficaz.<br>
+⚠️ <b>Gasping:</b> jadeos lentos, irregulares o ruidosos. Es paro, no respiración normal.<br>
+✋ Pulso adulto: carotídeo, a un lado de la tráquea.<br>
+Ante la duda de pulso, comprime. Comprimir con pulso daña menos que no comprimir en paro.</div>
+<div class="paso"><b>7. Compresiones de alta calidad · adulto</b><br>
+- Víctima boca arriba en superficie firme.<br>
+- Punto: centro del pecho, mitad inferior del esternón.<br>
+- Ritmo: <b>100 a 120 por minuto</b>.<br>
+- Profundidad: <b>5 a 6 cm</b>.<br>
+- Expansión completa, sin apoyarte.<br>
+- Pausas menores de 10 segundos.<br>
+- Fracción de compresión mayor del 80%.<br>
+- Rotar compresor cada 2 minutos.<br>
+Brazos rectos, hombros sobre las manos, comprime con el peso del tronco.</div>
+<div class="paso"><b>8. Apertura de la vía aérea</b><br>
+<b>Frente mentón:</b> mano en la frente y dedos bajo la parte ósea del mentón.<br>
+<b>Sospecha cervical:</b> tracción mandibular sin extender el cuello.<br>
+Retira solo objetos visibles. Nunca barrido a ciegas.<br>
+Dentadura floja que obstruye se retira, firme se deja.</div>
+<div class="paso"><b>9. Ventilación</b><br>
+- 1 segundo por ventilación.<br>
+- Solo el volumen que eleve el pecho.<br>
+- Relación <b>30 a 2</b> con un reanimador.<br>
+- Hiperventilar aumenta presión intratorácica y reduce retorno venoso.<br>
+- Sin entrenamiento o sin barrera: solo compresiones continuas.</div>
+<div class="paso"><b>10. DEA</b><br>
+Enciéndelo en cuanto llegue sin detener compresiones.<br>
+Descubre y seca el pecho. Electrodo derecho bajo la clavícula, izquierdo en línea media axilar bajo la axila.<br>
+En análisis nadie toca. Antes de descargar verifica que todos estén alejados.<br>
+Tras descarga o si no recomienda descargar: <b>comprime de inmediato 2 minutos</b>, no busques pulso.</div>
+<div class="paso"><b>11. Situaciones especiales con DEA</b><br>
+- Vello excesivo: rasura rápido o presiona firmemente.<br>
+- Parche medicamentoso: retíralo con guante y limpia.<br>
+- Marcapasos: electrodo mínimo a 8 cm, nunca encima.<br>
+- Víctima mojada: seca el pecho.<br>
+- Evita contacto con metal conductor y aleja oxígeno del pecho sin retrasar descarga.</div>
+<div class="paso"><b>12. Trabajo en equipo</b><br>
+Roles: compresor, vía aérea, DEA y tiempos, líder.<br>
+Comunicación cerrada: orden, repetición y confirmación.<br>
+Prepara el relevo antes de los 2 minutos.</div>
+<div class="paso"><b>13. Posición lateral de seguridad</b><br>
+Inconsciente que respira normal y sin trauma importante.<br>
+Mantiene vía aérea permeable y deja salir secreciones o vómito.<br>
+Vigila respiración continuo. Si deja de respirar normal, boca arriba y RCP.</div>
+<div class="paso"><b>14. Cuándo suspender la RCP</b><br>
+- Llega relevo capacitado.<br>
+- Retorna pulso y respiración normal.<br>
+- La escena se vuelve insegura.<br>
+- Agotamiento sin relevo.<br>
+- Orden válida de no reanimar verificable.</div>
+<h3 class="tituloSeccion">🖼️ GUÍA VISUAL · DÓNDE Y CÓMO</h3>
+<div class="paso"><b>✋ Pulso carotídeo · adulto y niño</b><div class="guia">🧑👉🫁</div>
+Dos dedos al lado de la tráquea, en el surco del cuello. No uses el pulgar.</div>
+<div class="paso"><b>👶 Pulso braquial · lactante</b><div class="guia">👶💪👉</div>
+Cara interna del brazo, entre hombro y codo.</div>
+<div class="paso"><b>👀👂✋ Miro, escucho y siento</b><div class="guia">👀🫁 👂👄 ✋🌬️</div>
+<b>Miro</b> si el pecho se eleva. <b>Escucho</b> aire por boca y nariz. <b>Siento</b> aire en mi mejilla. Máximo 10 segundos con el pulso.</div>
+<div class="paso"><b>❤️ Posición de RCP</b><div class="guia">🧎🙌🫀</div>
+Rodillas al lado, talón de una mano en centro del pecho, otra encima, brazos rectos, hombros sobre manos.</div>
+<div class="paso"><b>⚡ Posición de parches del DEA</b><div class="guia">🫀↗️ ↙️⚡</div>
+Uno arriba a la derecha bajo clavícula, otro abajo a la izquierda bajo la axila, como dibuja el equipo.</div>
 <h3 class="tituloSeccion">🎥 VIDEO · CÓMO SE HACE</h3>
-<div class="video"><div class="play">▶</div><b>Video de práctica del Módulo 1</b><br>Revisión 360°, respuesta, respiración y pulso<br><small>Próximamente</small></div>
-<h3 class="tituloSeccion">🗺️ MAPA CONCEPTUAL</h3>
-<div class="mapa"><div class="caja">¿ESCENA SEGURA? · 360°</div><div class="flecha">↓</div>
-<div class="caja">¿RESPONDE?</div><div class="flecha">↓ No</div>
-<div class="caja">PIDE AYUDA + DEA</div><div class="flecha">↓</div>
-<div class="dos"><div class="mini">👀<br><b>Respiración</b><br>¿Normal?</div><div class="mini">✋<br><b>Pulso</b><br>¿Presente?</div></div>
-<div class="flecha">↓ Máximo 10 segundos</div>
-<div class="caja">SI FALTA ALGO O DUDAS → RCP YA</div></div>
+<div class="video"><div class="play">▶</div><b>Video de práctica del Módulo 1</b><br>Seguridad, respuesta, pulso, compresiones y DEA<br><small>Próximamente</small></div>
+<h3 class="tituloSeccion">🗺️ MAPA CONCEPTUAL COMPLETO · SI / NO</h3>
+<div class="mapa">
+<div class="caja">1. ¿ESCENA SEGURA? · 360°</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>Acércate con guantes si hay</div>
+<div class="mini">❌ <b>NO</b><br>No entres. Pide ayuda especializada y espera en zona segura</div></div><div class="flecha">↓</div>
+<div class="caja">2. ¿RESPONDE?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>No lo muevas si no hay peligro. Pregunta, pide ayuda y vigila</div>
+<div class="mini">❌ <b>NO</b><br>Grita ayuda. Una persona llama, otra trae el DEA</div></div><div class="flecha">↓</div>
+<div class="caja">3. ¿ESTÁS SOLO?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>Llama en altavoz junto a la víctima</div>
+<div class="mini">❌ <b>NO</b><br>Delega llamada y DEA. Tú no te alejas</div></div><div class="flecha">↓</div>
+<div class="caja">4. ¿RESPIRA NORMAL?<br><small>Miro, escucho, siento · máximo 10 segundos</small></div>
+<div class="dos"><div class="mini">✅ <b>SÍ, regular y eficaz</b><br>Sigue al pulso</div>
+<div class="mini">❌ <b>NO o solo jadea</b><br>Gasping = paro. Sigue al pulso sin demorarte</div></div><div class="flecha">↓</div>
+<div class="caja">5. ¿TIENE PULSO SEGURO?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ y respira normal</b><br>Posición lateral si inconsciente sin trauma. Vigila</div>
+<div class="mini">❌ <b>NO o dudas</b><br>RCP YA</div></div><div class="flecha">↓</div>
+<div class="caja">6. ¿SABES VENTILAR Y TIENES BARRERA?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>30 compresiones y 2 ventilaciones de 1 segundo</div>
+<div class="mini">❌ <b>NO</b><br>Solo compresiones continuas 100 a 120</div></div><div class="flecha">↓</div>
+<div class="caja">7. ¿SOSPECHAS LESIÓN CERVICAL?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>Tracción mandibular</div>
+<div class="mini">❌ <b>NO</b><br>Frente mentón</div></div><div class="flecha">↓</div>
+<div class="caja">8. ¿LLEGÓ EL DEA?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>Enciéndelo, pega parches, sigue órdenes sin detener RCP</div>
+<div class="mini">❌ <b>NO</b><br>Sigue comprimiendo, no esperes</div></div><div class="flecha">↓</div>
+<div class="caja">9. ¿PECHO MOJADO, VELLO, PARCHE O MARCAPASOS?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>Seca, rasura, retira parche o aleja electrodo 8 cm</div>
+<div class="mini">❌ <b>NO</b><br>Pega electrodos sobre piel descubierta</div></div><div class="flecha">↓</div>
+<div class="caja">10. ¿DEA RECOMIENDA DESCARGA?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>Anuncia, verifica alejamiento, descarga y comprime 2 minutos</div>
+<div class="mini">❌ <b>NO</b><br>Comprime de inmediato 2 minutos</div></div><div class="flecha">↓</div>
+<div class="caja">11. ¿PASARON 2 MINUTOS?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>DEA analiza y rotas compresor</div>
+<div class="mini">❌ <b>NO</b><br>Sigue comprimiendo, no busques pulso</div></div><div class="flecha">↓</div>
+<div class="caja">12. ¿RESPIRA NORMAL Y TIENE PULSO?</div>
+<div class="dos"><div class="mini">✅ <b>SÍ</b><br>Posición lateral, electrodos puestos, vigila hasta relevo</div>
+<div class="mini">❌ <b>NO</b><br>Repite ciclos de 2 minutos</div></div>
+</div>
 <div class="nota">⚠️ <b>Para tener en cuenta</b><br>
-• El jadeo o boqueo agónico NO es respiración normal.<br>
-• No busques el pulso más de 10 segundos.<br>
-• Si tienes duda del pulso, comprime.<br>
-• Señala a una persona concreta para llamar y traer el DEA, no grites al aire.<br>
-• Tu seguridad va primero: un rescatador lesionado son dos víctimas.</div>
+- Jadeo no es respiración normal.<br>
+- Pulso máximo 10 segundos, si dudas comprime.<br>
+- Pausas menores de 10 segundos.<br>
+- Tras descarga no se busca pulso.<br>
+- Tu seguridad va primero.</div>
 <div class="nota"><b>🧠 Pregunta rápida</b><br><br>¿Qué es lo primero que revisas al llegar?<br><br>
 <button class="crear" onclick="alert('Casi 😅 Primero la escena segura')">Empezar a comprimir</button>
 <button class="crear" onclick="alert('¡Correcto! ✅ Primero la escena segura')">Que la escena sea segura</button>
@@ -327,7 +454,7 @@ contenidoLeccion.innerHTML=`
 <div class="volver" onclick="abrirCurso()">‹ Atrás</div>
 <span class="etiqueta" style="margin-top:16px">${i===7?'EVALUACIÓN FINAL':'MÓDULO '+(i+1)} · AHA 2025</span>
 <h1 style="font-size:30px">${m.t}</h1>
-<p class="sub">${i===0?'Antes de comprimir, hay que reconocer bien el paro y no convertirse en otra víctima.':m.s}</p>
+<p class="sub">${i===0?'Soporte vital básico en el adulto. Antes de comprimir, hay que reconocer bien el paro y no convertirse en otra víctima.':m.s}</p>
 ${i===0?leccion1:`
 <h3 class="tituloSeccion">📚 CONTENIDO PROFESIONAL</h3>
 ${m.c.map((x,n)=>`<div class="paso"><b>${n+1}.</b> ${x}</div>`).join('')}
